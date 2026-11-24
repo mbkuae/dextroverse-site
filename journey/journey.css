@@ -91,10 +91,10 @@ footer a:hover{color:var(--accent)}
  .txt.r{margin-left:0}
  .stp{margin-bottom:12px}.lead{margin-top:14px}h1{font-size:38px}h2{font-size:32px}
  form{margin-top:18px}textarea{min-height:72px}.row{gap:10px;margin-top:10px}.row .btn{flex:1;justify-content:center}.ghost{padding:0 12px;font-size:14px}
- .film .stage{--H:170svh}.film .rail{right:auto;left:var(--pad);top:auto;bottom:22px;transform:none;display:flex;gap:8px;pointer-events:none}.film .rail a{width:auto;height:20px}.rail a::after{width:10px}.rail a.on::after{width:20px}.film .up{display:none}.film .more-down{display:none}.more-down{display:none}
+ .film .stage{--H:170svh}.film .rail{right:auto;left:var(--pad);top:auto;bottom:8px;transform:none;display:flex;gap:8px;pointer-events:none}.film .rail a{width:auto;height:20px}.rail a::after{width:10px}.rail a.on::after{width:20px}.film .up{display:none}.film .more-down{display:none}.more-down{display:none}
  .s1 .chips,.s1 .hint{display:none}
  .ask,.steps{margin-top:18px}.steps li{padding:9px 0;font-size:16px}
- .cap{bottom:20px;left:auto;right:var(--pad);font-size:13px}
+ .cap{bottom:8px;left:auto;right:var(--pad);font-size:13px}
  .more{padding-top:64px;gap:44px;grid-template-columns:1fr}.more section{grid-column:1/-1}
  footer{grid-template-columns:1fr 1fr}footer>div{grid-column:1/-1}
 }
