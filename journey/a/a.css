@@ -1,0 +1,33 @@
+/* version A only: words take the opposite side to the object; type follows the window height */
+@media (min-width:900px){
+ .v-a{--tw:min(560px,calc(50vw - 14.6svh - var(--pad) - 26px))}
+ .v-a .txt{width:var(--tw)}
+ .v-a .scr{padding:72px var(--pad) 24px}
+ .v-a h1{font-size:clamp(34px,min(4.7vw,7.4svh),74px)}.v-a h2{font-size:clamp(30px,min(3.4vw,5.5svh),54px)}
+ .v-a .lead{font-size:clamp(16px,2.1svh,20px);margin-top:clamp(10px,2.4svh,22px)}
+ .v-a .stp{margin-bottom:clamp(8px,2svh,22px)}
+ .v-a form{margin-top:clamp(12px,3svh,30px)}.v-a textarea{min-height:clamp(62px,9svh,92px)}.v-a .row{margin-top:clamp(8px,1.6svh,14px)}.v-a .note{margin-top:clamp(6px,1.4svh,12px)}
+ .v-a .ask,.v-a .steps,.v-a .contact{margin-top:clamp(12px,3.2svh,30px)}.v-a .steps li{padding:clamp(7px,1.5svh,14px) 0}
+ .v-a .more-down{left:var(--pad);bottom:16px}
+ .v-a .jh{padding-top:8px;padding-bottom:8px}.v-a .jh nav a,.v-a .jh .logo{min-height:40px}
+}
+@media (min-width:900px) and (max-height:760px){.v-a .more-down{display:none}.v-a .scr{padding-top:60px}}
+.film .v-a .jh.bar{background:#eef0ff}.film.dkn .v-a .jh.bar{background:var(--bg)}
+.v-a .cap{position:static;font-size:14px;margin-top:clamp(10px,2.4svh,24px)}
+.film .v-a .pin>.bg,.film .v-a .pin>canvas,.film .v-a .pin>.bg img{object-position:50% 100%}
+@media (max-width:899px){
+ .film .v-a .scr{padding:62px var(--pad) 0}
+ .film .v-a h1{font-size:clamp(26px,4.4svh,38px)}.film .v-a h2{font-size:clamp(25px,3.9svh,33px)}
+ .film .v-a .lead{font-size:clamp(15px,2.05svh,17px);line-height:1.42;margin-top:clamp(5px,1.2svh,12px)}
+ .film .v-a .stp{margin-bottom:clamp(2px,.8svh,10px);font-size:14px;gap:10px}.film .v-a .stp i{width:32px;height:35px}
+ .film .v-a form{margin-top:clamp(5px,1.3svh,14px)}.film .v-a label{font-size:14px;margin-bottom:clamp(3px,.6svh,8px)}
+ .film .v-a textarea{min-height:0;height:clamp(48px,8svh,72px);padding:clamp(8px,1.3svh,14px) 14px;font-size:16px}
+ .film .v-a .row{gap:8px;margin-top:8px;flex-wrap:nowrap}.film .v-a .row .btn{min-height:44px;padding:0 16px;flex:0 0 auto}.film .v-a .ghost{min-height:44px;padding:0 10px;font-size:13px;gap:6px;flex:1;line-height:1.2}
+ .film .v-a .note{margin-top:5px;font-size:13px}
+ .film .v-a .ask,.film .v-a .steps,.film .v-a .contact{margin-top:clamp(6px,1.4svh,16px)}
+ .film .v-a .ask{font-size:clamp(15px,2svh,17px);line-height:1.4;padding-left:14px}.film .v-a .ask span{font-size:13px}.film .v-a .ask p+p{margin-top:4px}
+ .film .v-a .steps li{padding:clamp(3px,.7svh,8px) 0;font-size:15px}
+ .film .v-a .contact{gap:4px 16px}.film .v-a .contact .btn{min-height:44px;flex:1 0 100%;justify-content:center}.film .v-a .ln{min-height:44px;font-size:15px;--k:26px;padding-right:38px}.film .v-a .ln svg{width:26px;height:26px;top:calc(50% - 13px);padding:7px}
+ .film .v-a .cap{display:inline-block;margin-top:6px;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--bg);color:var(--text)}
+ .film .v-a .s1 .cap{display:block;width:max-content}
+}
