@@ -2,6 +2,7 @@
    Runs only when motion is allowed; otherwise the stacked stills in the HTML are the page. */
 (() => {
   const root = document.documentElement, stage = document.querySelector('.stage');
+  document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => { const x = document.getElementById('pf'); x.value = b.textContent; scrollTo({ top: 0, behavior: 'smooth' }); x.focus({ preventScroll: true }); }));
   if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches || !window.createImageBitmap) return;
   root.classList.add('film');
   const pin = stage.querySelector('.pin'), cv = pin.querySelector('canvas'), cx = cv.getContext('2d', { alpha: false });
@@ -61,11 +62,11 @@
   function text(t) {
     const sm = innerWidth < 900;
     scr.forEach((s, k) => {
-      const inA = k - (sm ? .16 : .30), d = t - k, last = k === 4; // k = resting point
-      const out = last ? 1 : 1 - ease((d - .40) / .12), on = k === 0 ? out > .01 : (t > inA && out > .01);
+      const inA = k - (sm ? .25 : .31), d = t - k, last = k === 4; // k = resting point
+      const out = last ? 1 : 1 - ease((d - (sm && k === 3 ? .24 : .50)) / .12), on = k === 0 ? out > .01 : (t > inA && out > .01);
       s.classList.toggle('on', on); if (!on) return;
       const box = s.querySelector('.txt'), boot = k === 0 ? clamp((performance.now() - t0 - 150) / 1300, 0, 1) : 1;
-      const p = k === 0 ? boot : clamp((t - inA) / (sm ? .145 : .26), 0, 1.0001);
+      const p = k === 0 ? boot : clamp((t - inA) / (sm ? .20 : .27), 0, 1.0001);
       const y = k === 0 ? -Math.max(0, d) * (sm ? 60 : 120) : (1 - ease(p)) * (sm ? 36 : 130) - Math.max(0, d) * (sm ? 30 : 90);
       box.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; box.style.opacity = out.toFixed(3);
       const ls = s.querySelectorAll('.l'); ls.forEach((l, i) => { const q = ease((p - i * .16) / .5); l.style.opacity = (k === 0 ? .3 + .7 * q : .14 + .86 * q).toFixed(3); });
@@ -95,7 +96,7 @@
   let hx = 0, hy = 0; const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   let ly = scrollY; const wake = () => { if (!awake) { awake = true; pump(); } };
   addEventListener('scroll', () => { const y = scrollY; if (y > 120 && y > ly + 2) head.classList.add('off'); else if (y < ly - 2 || y < 120) head.classList.remove('off'); ly = y; if (y > 4) wake(); kick(); }, { passive: true });
-  addEventListener('pointermove', e => { wake(); if (e.pointerType !== 'mouse' || !fine || !(e.clientX + e.clientY)) return; hx = e.clientX; hy = e.clientY; if (!ptr.classList.contains('on')) { qx = hx; qy = hy; ptr.classList.add('on'); } px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; ptr.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,textarea,summary'))); kick(); }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !fine || !(e.clientX + e.clientY)) return; wake(); hx = e.clientX; hy = e.clientY; if (!ptr.classList.contains('on')) { qx = hx; qy = hy; ptr.classList.add('on'); } px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; ptr.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,textarea,summary'))); kick(); }, { passive: true });
   addEventListener('keydown', wake); addEventListener('touchstart', wake, { passive: true }); addEventListener('visibilitychange', kick);
   rail.forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: stage.offsetTop + a.dataset.go * H, behavior: 'smooth' }); }));
   let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; lines(); } measure(); drawn = ''; kick(); });

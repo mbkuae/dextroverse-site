@@ -48,7 +48,7 @@ em{font-style:normal}.tag{font-size:12px;border:1px solid currentColor;border-ra
 .steps i{font-style:normal;color:var(--accent);font-variant-numeric:tabular-nums}
 .steps .on{color:var(--accent)}
 .cap{position:absolute;left:var(--pad);bottom:26px;font-size:14px;z-index:1}
-.lt .cap{color:#2b2950}.dk .cap{color:#c3c6ea}
+.lt .cap{color:#2b2950}.dk .cap{color:var(--text)}
 .more{background:var(--bg);padding:96px var(--pad) 40px;display:grid;grid-template-columns:repeat(12,1fr);gap:56px 32px}
 .more section{grid-column:span 6;border-top:1px solid #3b3968;padding-top:26px}
 .more h2{font-size:30px}.more p{color:#c3c6ea;margin-top:14px;font-size:17px;max-width:34em}
