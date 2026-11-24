@@ -63,6 +63,11 @@
  .film .v-a .s1 .cap{display:block;width:max-content}
 }
 @media (max-width:899px){.film .v-a .stage{--H:var(--step-m)}}
+/* no motion / no JS on small screens: the picture stands under the words */
+@media (max-width:899px){html:not(.film) .v-a .scr{--ph:calc(100vw*1688/780);--pu:210px;min-height:calc(var(--ph) + var(--pu));padding-bottom:0}html:not(.film) .v-a .scr>picture{inset:auto 0 0 0;height:var(--ph);-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}}
+@media (min-width:600px) and (max-width:899px){html:not(.film) .v-a .scr{--ph:calc(100vw*1000/1600);--pu:400px}}
+@media (max-width:899px){html:not(.film) .v-a .s3,html:not(.film) .v-a .s4{--pu:120px}}
+@media (min-width:600px) and (max-width:899px){html:not(.film) .v-a .s3,html:not(.film) .v-a .s4{--pu:400px}}
 /* tall windows wider than a phone: the phone film, bigger words */
 @media (min-width:600px) and (max-aspect-ratio:4/5){
  .film .v-a .scr{align-items:flex-start;padding:96px max(48px,7vw) 0}.film .v-a .txt{width:min(720px,100%);margin:0}
