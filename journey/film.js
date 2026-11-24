@@ -63,7 +63,7 @@
     const sm = innerWidth < 900;
     scr.forEach((s, k) => {
       const inA = k - (sm ? .25 : .31), d = t - k, last = k === 4; // k = resting point
-      const out = last ? 1 : 1 - ease((d - (sm && k === 3 ? .24 : .50)) / .12), on = k === 0 ? out > .01 : (t > inA && out > .01);
+      const out = last ? 1 : 1 - ease((d - (k === 1 ? .38 : sm && k === 3 ? .24 : .50)) / .12), on = k === 0 ? out > .01 : (t > inA && out > .01);
       s.classList.toggle('on', on); if (!on) return;
       const box = s.querySelector('.txt'), boot = k === 0 ? clamp((performance.now() - t0 - 150) / 1300, 0, 1) : 1;
       const p = k === 0 ? boot : clamp((t - inA) / (sm ? .20 : .27), 0, 1.0001);
