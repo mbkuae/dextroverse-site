@@ -25,7 +25,7 @@ h1,h2{font:300 clamp(34px,3.9cqw,64px)/1.1 Jura,sans-serif;letter-spacing:.01em;
 .gl{display:none}
 .film .scr{aspect-ratio:auto;height:150lvh;overflow:visible;background:none}
 .film .scr:last-of-type{height:100lvh}
-.film .t{top:13lvh;container-type:normal}
+.film .t{position:fixed;top:13lvh;container-type:normal;opacity:0;visibility:hidden}
 .film .scr .still{display:none}
 .film .scr:first-of-type .still{display:block;position:fixed;inset:0;z-index:0;transition:opacity .5s}
 .film.live .scr:first-of-type .still{opacity:0;pointer-events:none}

@@ -10,7 +10,7 @@
 
   // ---- shader: mix of two neighbour frames, then mist that moves by itself, weighted by depth (alpha = log metres, 1 = sky)
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-  const FS = `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float w,ph,amt,sky;uniform vec2 sc,of,asp;
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float w,ph,amt,sky,veil;uniform vec2 sc,of,asp;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){float s=0.,a=.5;for(int k=0;k<5;k++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s/.97;}
@@ -25,19 +25,20 @@
     vec3 mc=vec3(.918,.933,.945);
     c+=(mc-c)*clamp(amt*far*m*2.2,-.12,.3);
     c+=(vec3(.97,.975,.98)-c)*clamp(sky*s*cl*1.8,-.06,.16);
+    c=mix(c,vec3(.93,.94,.95),veil);
     gl_FragColor=vec4(c,1.);}`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
   const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS); if (!vs || !fs) return;
   const pg = gl.createProgram(); gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg); if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return;
   gl.useProgram(pg); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const pa = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(pa); gl.vertexAttribPointer(pa, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['A', 'B', 'w', 'ph', 'amt', 'sky', 'sc', 'of', 'asp'].forEach(k => U[k] = gl.getUniformLocation(pg, k)); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+  const U = {}; ['A', 'B', 'w', 'ph', 'amt', 'sky', 'veil', 'sc', 'of', 'asp'].forEach(k => U[k] = gl.getUniformLocation(pg, k)); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
   const tex = [0, 1].map(k => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t);
     [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); return t; });
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   root.classList.add('film');
 
-  const scr = [...trip.querySelectorAll('.scr')], REST = trip.dataset.rest.split(',').map(Number), LOOP = 10;
+  const scr = [...trip.querySelectorAll('.scr')], REST = trip.dataset.rest.split(',').map(Number), CUT = +(trip.dataset.cut || -1), LOOP = 10;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x, 0, 1)) * x * (3 - 2 * x);
   let awake = false, started = 0, view, N, blobs = [], bmp = new Map(), pend = new Set(), queue = [], busy = 0, gen = 0, fails = 0, dead = false, has = [-1, -1], fw = 0, fh = 0;
   const url = i => `/media/journey/crossing/${view}/${String(i).padStart(3, '0')}.webp`;
@@ -70,7 +71,7 @@
   function up(k, i) { if (has[k] === i) return; const b = bmp.get(i); gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, tex[k]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); has[k] = i; fw = b.width; fh = b.height; }
 
   // ---- scroll -> camera: each screen rests a little, then the camera travels to the next
-  let SH = 1, target = 0, t = 0, cur = 0, last = 0, raf = 0, t0 = performance.now(), frames = 0, fpsT = 0, fps = 0;
+  let SH = 1, target = 0, t = 0, cur = 0, last = 0, raf = 0, frames = 0, fpsT = 0, fps = 0;
   function measure() { pick(); SH = scr[0].offsetHeight; size(); }
   function size() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(innerWidth * r); cv.height = Math.round(cv.clientHeight * r); gl.viewport(0, 0, cv.width, cv.height); }
   const read = () => { target = clamp((scrollY - trip.offsetTop) / SH, 0, REST.length - 1); };
@@ -86,12 +87,17 @@
       h.innerHTML = rows.map(r => `<span class="ln" aria-hidden="true">${r.w.join(' ')}</span>`).join(' ');
     });
   }
+  // words stay in their zone (fixed, where every rest frame is clear) and show only while the camera rests on their screen:
+  // they fade out before the camera moves and fill in line by line when it arrives (master flags 11-27: words over the scene mid-scroll)
+  const arr = heads.map(() => 0);
   function text(now) {
-    if (now < t0) t0 = now; const vh = innerHeight, intro = (now - t0) / 1000;
     heads.forEach((h, k) => {
-      h.querySelectorAll('.ln').forEach((l, i) => { const y = l.getBoundingClientRect().top; let f = clamp((vh * .86 - y) / (vh * .34), 0, 1);
-        if (k === 0) f = Math.min(f, clamp((intro - .35 - i * .28) / .7, 0, 1)); l.style.setProperty('--f', (.16 + .84 * ease(f)).toFixed(3)); });
-      const p = h.nextElementSibling; if (p) { const y = p.getBoundingClientRect().top; let f = clamp((vh * .8 - y) / (vh * .25), 0, 1); if (k === 0) f = Math.min(f, clamp((intro - 1.1) / .6, 0, 1)); p.style.setProperty('--pf', ease(f).toFixed(3)); }
+      const box = h.parentElement, o = clamp(1 - (Math.abs(t - k) - .04) / .14, 0, 1);
+      if (o > .5 && !arr[k]) arr[k] = now; if (o === 0) arr[k] = 0;
+      box.style.opacity = o.toFixed(3); box.style.visibility = o ? 'visible' : 'hidden';
+      const s = arr[k] ? (now - arr[k]) / 1000 : 0;
+      h.querySelectorAll('.ln').forEach((l, i) => l.style.setProperty('--f', (.16 + .84 * ease((s - .15 - i * .28) / .7)).toFixed(3)));
+      const p = h.nextElementSibling; if (p) p.style.setProperty('--pf', ease((s - .9) / .6).toFixed(3));
     });
   }
 
@@ -108,6 +114,7 @@
       const ca = cv.width / cv.height, fa = fw / fh, sx = ca > fa ? 1 : ca / fa, sy = ca > fa ? fa / ca : 1;   // cover fit
       gl.uniform2f(U.sc, sx, sy); gl.uniform2f(U.of, (1 - sx) / 2, (1 - sy) / 2); gl.uniform2f(U.asp, fa, 1);
       gl.uniform1f(U.w, w); gl.uniform1f(U.ph, ((T / 1000) % LOOP) / LOOP); gl.uniform1f(U.amt, view === 'm' ? .11 : .14); gl.uniform1f(U.sky, .1);
+      gl.uniform1f(U.veil, CUT < 0 ? 0 : .94 * (1 - ease(Math.abs(cur - CUT + .5) / 6)));   // screen 6 is another place: the camera passes through mist there
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!root.classList.contains('live')) root.classList.add('live');
       const k = clamp(Math.round(t), 0, scr.length - 1); if (cv.getAttribute('aria-label') !== scr[k].dataset.alt) cv.setAttribute('aria-label', scr[k].dataset.alt);
     }
@@ -124,5 +131,5 @@
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); quit(); });
   measure(); read(); t = target; cur = frameAt(t); lines(); if (document.fonts) document.fonts.ready.then(() => { lines(); kick(); });
   pump(); kick();
-  window.__trip = { get t() { return t; }, get have() { return blobs.filter(Boolean).length; }, get N() { return N; }, get fps() { return fps; }, get frame() { return cur; }, get view() { return view; }, replay() { t0 = performance.now(); } };
+  window.__trip = { get t() { return t; }, get have() { return blobs.filter(Boolean).length; }, get N() { return N; }, get fps() { return fps; }, get frame() { return cur; }, get view() { return view; }, replay() { arr.fill(0); } };
 })();
