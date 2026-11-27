@@ -39,6 +39,7 @@
   root.classList.add('film');
 
   const scr = [...trip.querySelectorAll('.scr')], REST = trip.dataset.rest.split(',').map(Number), CUT = +(trip.dataset.cut || -1), LOOP = 10;
+  const VIN = 28, VOUT = 40;   // veil reach in source frames each side of the cut (rests at 216 and 288 stay clear)
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), ease = x => (x = clamp(x, 0, 1)) * x * (3 - 2 * x);
   let awake = false, started = 0, view, N, blobs = [], bmp = new Map(), pend = new Set(), queue = [], busy = 0, gen = 0, fails = 0, dead = false, has = [-1, -1], fw = 0, fh = 0;
   const url = i => `/media/journey/crossing/${view}/${String(i).padStart(3, '0')}.webp`;
@@ -79,10 +80,12 @@
 
   // ---- headlines: one span per drawn line; lines fill from pale to ink one after another as they rise; the line under follows
   const heads = scr.map(s => s.querySelector('h1,h2'));
+  const phone = matchMedia('(max-aspect-ratio: 4/5)');
   function lines() {
     heads.forEach(h => {
       const words = (h.dataset.t = h.dataset.t || h.textContent).split(' '); h.setAttribute('aria-label', h.dataset.t);
-      h.innerHTML = words.map(w => `<span aria-hidden="true">${w}</span>`).join(' ');
+      const br = +h.dataset.br || 0, cut = br && phone.matches;   // data-br: phone break after word n, as on the approved still
+      h.innerHTML = words.map((w, i) => `<span aria-hidden="true">${w}</span>` + (cut && i === br - 1 ? '<br>' : '')).join(' ');
       const rows = []; h.querySelectorAll('span').forEach(s => { const y = s.offsetTop; let r = rows.find(r => Math.abs(r.y - y) < 4); if (!r) rows.push(r = { y, w: [] }); r.w.push(s.textContent); });
       h.innerHTML = rows.map(r => `<span class="ln" aria-hidden="true">${r.w.join(' ')}</span>`).join(' ');
     });
@@ -114,7 +117,7 @@
       const ca = cv.width / cv.height, fa = fw / fh, sx = ca > fa ? 1 : ca / fa, sy = ca > fa ? fa / ca : 1;   // cover fit
       gl.uniform2f(U.sc, sx, sy); gl.uniform2f(U.of, (1 - sx) / 2, (1 - sy) / 2); gl.uniform2f(U.asp, fa, 1);
       gl.uniform1f(U.w, w); gl.uniform1f(U.ph, ((T / 1000) % LOOP) / LOOP); gl.uniform1f(U.amt, view === 'm' ? .11 : .14); gl.uniform1f(U.sky, .1);
-      gl.uniform1f(U.veil, CUT < 0 ? 0 : .94 * (1 - ease(Math.abs(cur - CUT + .5) / 6)));   // screen 6 is another place: the camera passes through mist there
+      gl.uniform1f(U.veil, CUT < 0 ? 0 : .94 * (1 - ease(Math.abs(cur - CUT + .5) / (cur < CUT - .5 ? VIN : VOUT))));   // screen 6 is another place: the camera passes through mist there
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!root.classList.contains('live')) root.classList.add('live');
       const k = clamp(Math.round(t), 0, scr.length - 1); if (cv.getAttribute('aria-label') !== scr[k].dataset.alt) cv.setAttribute('aria-label', scr[k].dataset.alt);
     }
