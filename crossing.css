@@ -1,10 +1,10 @@
 @font-face{font-family:Jura;src:url(/fonts/jura-light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Jura;src:url(/fonts/jura-medium.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--ink:#0b0a1b;--ink-85:rgb(11 10 27/.85);--mist:#e6eaee}
+:root{--ink:#0b0a1b;--ink-85:rgb(11 10 27/.85);--fog:#e6eaee}
 *{box-sizing:border-box}
 /* home page: this sheet loads after /c.css and is scoped to the one header (.hd) and the trip; the sections below keep direction C */
 .trip{color:var(--ink);font:500 15px/1.5 Jura,ui-sans-serif,system-ui,sans-serif}
-.trip{background:var(--mist)}
+.trip{background:var(--fog)}
 /* one header: C's header (sizes, labels, Menu, 44px targets), fixed; light ink over the film (.lt), C's dark bar from the seam on */
 .top.hd{position:fixed;top:0;z-index:40;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .3s,border-color .3s,color .3s}
 .hd a{white-space:nowrap}.hd .w{filter:none;transition:filter .3s}
@@ -12,12 +12,12 @@
 .hd.lt .w{filter:brightness(0);opacity:.92}
 .hd.lt nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .hd.lt .menu-btn{color:var(--ink);background:rgb(255 255 255/.55);border-color:var(--ink)}
-.hd.lt .pausebtn{color:var(--ink);background:rgb(255 255 255/.55);border-color:rgb(11 10 27/.5)}.hd.lt .pausebtn::before{color:var(--ink)}
+.hd.lt .pausebtn{color:var(--ink);background:rgb(255 255 255/.55);border-color:var(--ink)}.hd.lt .pausebtn::before{color:var(--ink)}
 .hd a:focus-visible,.hd button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.t a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-html:not(.film) .hd.lt{background:var(--mist);border-color:rgb(11 10 27/.08)}   /* stills (reduced motion, no WebGL): a mist bar keeps the links readable over rock */
+.t a:focus-visible,.t button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html:not(.film) .hd.lt{background:var(--fog);border-color:rgb(11 10 27/.08)}   /* stills (reduced motion, no WebGL): a mist bar keeps the links readable over rock */
 @media(max-width:860px){
-  .hd.lt nav{background:var(--mist);border-color:rgb(11 10 27/.12)}.hd.lt nav a{border-color:rgb(11 10 27/.12)}
+  .hd.lt nav{background:var(--fog);border-color:rgb(11 10 27/.12)}.hd.lt nav a{border-color:rgb(11 10 27/.12)}
 }
 #casual{scroll-margin-top:0}.cpart [id]:not(#casual){scroll-margin-top:84px}
 .trip:has(img.nf) .cap{display:none}   /* no caption over a still that failed (the general img.nf rule is in /c.css) */
@@ -25,27 +25,35 @@ html:not(.film) .hd.lt{background:var(--mist);border-color:rgb(11 10 27/.08)}   
 .scr{position:relative;overflow:hidden;aspect-ratio:16/9;min-height:100svh;min-width:0;max-width:100%;container-type:inline-size}   /* min-width:0 stops min-height transferring through the ratio into a 1600px-wide screen */
 .pb{display:none}.still{overflow:hidden}.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;color:transparent}
 .t{position:absolute;z-index:2;left:7.5%;top:13%;right:24%}
-.t::before{content:"";position:absolute;z-index:-1;inset:-44px -100px;background:radial-gradient(closest-side,rgb(255 255 255/.35),transparent)}
-.trip h1,.trip h2{font:300 clamp(34px,3.9cqw,64px)/1.1 Jura,sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
-.t p{font:500 20px/1.5 Jura,sans-serif;margin:13px 0 0;text-wrap:balance;color:var(--ink-85)}
+.t::before{content:"";position:absolute;z-index:-1;inset:-44px -100px;background:radial-gradient(closest-side,rgb(255 255 255/.45),transparent)}
+.trip h1,.trip h2{font:300 clamp(34px,4.6cqw,72px)/1.1 Jura,sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
+.cpart .hero h2{font-size:clamp(34px,4.6vw,72px);line-height:1.05}
+.t p{font:500 20px/1.5 Jura,sans-serif;margin:13px 0 0;text-wrap:balance;color:var(--ink);max-width:34em}
+/* screen 1: what we do, then one way on: let the story play. Story first: Get a price waits until the film and the form have passed. */
+.t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.t .btn.ghost{background:rgb(255 255 255/.55);color:var(--ink);border:1px solid var(--ink)}
+.t .btn.ghost:hover{background:rgb(255 255 255/.8);color:var(--ink);border-color:var(--ink)}
+.t [data-play]::before{content:"\25B8"}
+html:not(.film) .t .row{display:none}   /* stills (reduced motion, no WebGL): nothing to play */
 .cap{position:absolute;z-index:2;right:1.5vw;bottom:1vw;font:500 12px/1 Jura,sans-serif;color:var(--ink-85);padding:4px 7px;border-radius:4px;background:rgb(255 255 255/.62)}
 @media (max-aspect-ratio:4/5){
   .scr{aspect-ratio:390/844}
-  .t{left:26px;right:26px;top:96px}.t::before{inset:-31px -39px}.trip h1,.trip h2{line-height:1.2}.t p{font-size:17px;margin-top:14px}.cap{right:16px;bottom:12px}.pb{display:inline}
+  .t{left:26px;right:26px;top:96px}.t::before{inset:-31px -39px}.trip h1,.trip h2{line-height:1.2}.t p{font-size:17px;margin-top:14px}.t .row{margin-top:18px}.t .btn{padding:10px 18px}.cap{right:16px;bottom:12px}.pb{display:inline}
 }
 /* film: a fixed canvas under the page; each screen is one window of scroll plus travel, words ride with the page */
 .film .gl{position:fixed;inset:0;width:100vw;height:100lvh;display:block;z-index:0}
 .gl{display:none}
 .film .scr{aspect-ratio:auto;height:150lvh;overflow:visible;background:none}
 .film .scr:last-of-type{height:100lvh}
-.film .t{position:fixed;top:13lvh;container-type:normal;opacity:0;visibility:hidden}
+.film .t{position:fixed;top:13lvh;container-type:normal;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility 0s .14s}
+.film .t.on{opacity:1;visibility:visible;transition:opacity .24s ease .08s}
+.film .t>*{transform:translateY(8px);transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.film .t.on>*{transform:none}
 .film .scr .still{display:none}
 .film .scr:first-of-type .still{display:block;position:fixed;inset:0;z-index:0;transition:opacity .5s}
 .film.live .scr:first-of-type .still{opacity:0;pointer-events:none}
 .film .trip .cap{position:fixed}
-.film .trip h1 .ln,.film .trip h2 .ln{display:block;color:rgb(11 10 27/var(--f,1))}
-.film .t p{opacity:var(--pf,1);transform:translateY(calc((1 - var(--pf,1)) * 14px))}
-.film .trip h1,.film .trip h2{font-size:clamp(34px,3.9vw,64px)}
+.film .trip h1,.film .trip h2{font-size:clamp(34px,4.6vw,72px)}
 /* seam: the mist fades into C's ink over a band, then direction C follows, opaque and above the fixed canvas and words */
 .seam{position:relative;z-index:6;height:60lvh;margin-top:-30svh;pointer-events:none;background:linear-gradient(rgb(11 10 27/0),rgb(11 10 27/.55) 45%,var(--bg))}
 .film .seam{margin-top:0}
@@ -53,3 +61,42 @@ html:not(.film) .hd.lt{background:var(--mist);border-color:rgb(11 10 27/.08)}   
 .cpart .hero .lat{-webkit-mask-image:linear-gradient(transparent,#000 min(30vh,240px),#000 calc(100% - 80px),transparent);mask-image:linear-gradient(transparent,#000 min(30vh,240px),#000 calc(100% - 80px),transparent)}   /* the hero's backdrop rises out of the seam's ink, no edge */
 html:not(.film) .seam{background:linear-gradient(rgb(11 10 27/0),var(--bg) 50%)}   /* stills: the band starts over the last picture and is fully ink where the picture ends */
 html:not(.film) .trip>.cap{bottom:calc(30svh + 12px)}   /* stills: the caption sits above the seam band, never ghosted under its ink */
+/* stills: each picture's lower edge fades into the fog, so two stacked pictures meet without a hard line */
+html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:12%;background:linear-gradient(rgb(230 234 238/0),var(--fog));pointer-events:none}
+/* Get a price stays on screen: in the header on desktop, at the bottom of the screen on phone. It is away during the film
+   (story first) and while the form itself is in view; it comes in once the form has scrolled away
+   (html.cta-on, js/crossing.js). */
+.getp{display:none}
+@media(min-width:861px){
+  .hd nav a.cta{padding:0;min-width:0;max-width:0;margin-left:-20px;overflow:hidden;white-space:nowrap;border-radius:8px;font-weight:500;background:var(--accent);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .25s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
+  .cta-on .hd nav a.cta{opacity:1;visibility:visible;max-width:160px;padding:0 18px;margin-left:0;transition:opacity .2s .1s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
+  .hd nav a.cta:hover{color:var(--ink);filter:brightness(1.08)}
+  .hd.lt nav a.cta,.hd.lt nav a.cta:hover{background:rgb(255 255 255/.74);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:none;filter:none}
+  /* one primary button per view: beside another Lumen button (html.quiet) Get a price is an outline */
+  .quiet .hd:not(.lt) nav a.cta{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
+  .quiet .hd:not(.lt) nav a.cta:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);filter:none}
+}
+@media(max-width:860px){
+  /* phone: a docked bar. Over the film it is only the button; from the dark part on (.dock) a strip of page colour sits behind it, so text never shows through around it */
+  .getp{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:20px 16px calc(12px + env(safe-area-inset-bottom));display:block;font:inherit;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .getp::before{content:"";position:absolute;inset:-12px 0 0;background:linear-gradient(rgb(11 10 27/0),var(--bg) 16px);opacity:0;transition:opacity .3s}
+  .dock .getp::before{opacity:1}
+  .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:rgb(255 255 255/.86);color:var(--ink);transition:background-color .3s,color .3s,box-shadow .3s}
+  .cta-on .getp{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .getp span{box-shadow:inset 0 0 0 1.5px var(--ink)}   /* over the film: glass with ink words */
+  .dusk .getp span{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px transparent}
+  .quiet.dock .getp span{background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
+  .getp:focus-visible{outline:none}
+  .getp:focus-visible span{outline:2px solid currentColor;outline-offset:-5px}
+  .hd:has(nav[data-open=true])~.getp{display:none}
+  .trip>.cap{transition:bottom .2s}.cta-on .trip>.cap{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+/* pinned steps: one step leaves before the next arrives, so two are never drawn over each other (replaces the keyframes in /c.css) */
+@keyframes s1{0%,30%{opacity:1}33%,100%{opacity:0}}
+@keyframes s2{0%,33%{opacity:0}36%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes s3{0%,67%{opacity:0}70%,100%{opacity:1}}
+.qs .hint a{display:inline-block;padding:12px 0;margin:-12px 0;min-height:0}   /* 41px tap height inside a line of text */
+.build-label{text-transform:none;letter-spacing:0}   /* sentence case, as everywhere */
+.ex b{font-weight:500}   /* weights 300 and 500 only */
+.film .scr>.cap{display:none}html:not(.film) .scr{position:relative}   /* stills: each picture is captioned; the film has the one fixed caption */
