@@ -74,10 +74,15 @@ html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-in
   .hd.lt nav a.cta,.hd.lt nav a.cta:hover{background:var(--ink);color:var(--text);text-decoration:none}
 }
 @media(max-width:860px){
-  .getp{position:fixed;z-index:30;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:inherit;font-weight:500;font-size:17px;text-decoration:none;background:var(--ink);color:var(--text);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s,background-color .3s,color .3s}
-  .cta-on .getp{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s,background-color .3s,color .3s}
-  .dusk .getp{background:var(--accent);color:var(--ink)}
-  .getp:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+  /* phone: a docked bar. Over the film it is only the button; from the dark part on (.dock) a strip of page colour sits behind it, so text never shows through around it */
+  .getp{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:20px 16px calc(12px + env(safe-area-inset-bottom));display:block;font:inherit;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+  .getp::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(11 10 27/0),var(--bg) 20px);opacity:0;transition:opacity .3s}
+  .dock .getp::before{opacity:1}
+  .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:var(--ink);color:var(--text);transition:background-color .3s,color .3s}
+  .cta-on .getp{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .dusk .getp span{background:var(--accent);color:var(--ink)}
+  .getp:focus-visible{outline:none}
+  .getp:focus-visible span{outline:2px solid currentColor;outline-offset:-5px}
   .hd:has(nav[data-open=true])~.getp{display:none}
   .trip .cap{transition:bottom .2s}.cta-on .trip .cap{bottom:calc(72px + env(safe-area-inset-bottom))}
   .foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}

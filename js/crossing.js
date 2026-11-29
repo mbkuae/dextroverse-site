@@ -12,7 +12,8 @@
     hd.classList.toggle('lt', r.top + r.height * .12 > hd.offsetHeight);
     root.classList.toggle('dusk', r.top + r.height * .25 < H - 60);   // the phone button sits over ink from here on
     const f = pf && pf.getBoundingClientRect(), b = b0 && b0.getBoundingClientRect();
-    const formIn = !!f && f.top < H - 80 && f.bottom > 80;
+    root.classList.toggle('dock', r.bottom < H - 60);                 // page colour behind the phone button once the film has gone
+    const formIn = !!f && f.top < H && f.bottom > 80;                 // gone before the form's first field reaches it
     const firstIn = root.classList.contains('film') ? root.classList.contains('s1') : !!b && b.bottom > 0 && b.top < H;
     root.classList.toggle('cta-on', !firstIn && !formIn);
   };
