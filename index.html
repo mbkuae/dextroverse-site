@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dextroverse | Describe the part. We make it.</title>
+<title>Dextroverse | You see what could be.</title>
 <meta name="description" content="Describe the part and see the price before you order. Designed, made and delivered across the UAE.">
 <link rel="canonical" href="https://dextroverse.io/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dextroverse">
 <meta property="og:url" content="https://dextroverse.io/">
-<meta property="og:title" content="Dextroverse | Describe the part. We make it.">
+<meta property="og:title" content="Dextroverse | You see what could be.">
 <meta property="og:description" content="Describe the part and see the price before you order. Designed, made and delivered across the UAE.">
-<meta property="og:image" content="https://dextroverse.io/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Dextroverse | Describe the part. We make it.">
+<meta property="og:image" content="https://dextroverse.io/media/journey/crossing/still/1-1440.jpg">
+<meta property="og:image:alt" content="Illustration. A person on a rock edge; a thread of light floats from the hand over the mist and fades.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dextroverse | You see what could be.">
 <meta name="twitter:description" content="Describe the part and see the price before you order. Designed, made and delivered across the UAE.">
-<meta name="twitter:image" content="https://dextroverse.io/logo.png">
+<meta name="twitter:image" content="https://dextroverse.io/media/journey/crossing/still/1-1440.jpg">
 <link rel="preload" href="/fonts/jura-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jura-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/landing.css">
+<script>addEventListener("error",function(e){var t=e.target;if(t&&(t.tagName==="IMG"||t.tagName==="image"))t.classList.add("nf")},true)</script>
+<link rel="stylesheet" href="/c.css">
+<link rel="stylesheet" href="/crossing.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,32 +39,158 @@
 </script>
 </head>
 <body data-alive="ring"><a class="skip" href="#main">Skip to content</a>
-<header class="top" id="top">
-  <a class="brand" href="/" aria-label="Dextroverse home"><img src="/brand/mark.png" alt="" width="32" height="27"><img src="/brand/wordmark-white.png" alt="Dextroverse" width="115" height="13"></a>
-  <button class="motion-btn" id="motion" data-alive-pause type="button" aria-pressed="false" hidden><span class="w">Pause</span><span class="ml"> motion</span></button>
+<!-- One header on /: light over the film (class lt), C's dark style from the seam on (js/crossing.js). -->
+<header class="top hd lt" id="top">
+  <a class="brand" href="/" aria-label="Dextroverse home"><img src="/brand/mark.png" alt="" width="32" height="27"><img class="w" src="/brand/wordmark-white.png" alt="" width="115" height="13"></a>
+  <button class="pausebtn" type="button" data-alive-pause aria-pressed="false" aria-label="Pause motion"><span class="pl">Pause<span class="pm"> motion</span></span></button>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main" data-open="false">
-    <a href="/#casual">Quick start</a>
-    <a href="/#eng">Engineering</a>
-    <a href="https://app.dextroverse.io/shop" data-nav="shop">Shop</a>
+    <a href="#casual">Quick start</a>
+    <a href="#eng">Engineering</a>
+    <a href="/shop/" data-nav="shop">Shop</a>
   </nav>
 </header>
-<button class="motion-chip" id="chip" type="button" hidden aria-label="Pause motion">Pause</button>
 <main id="main">
-<section class="lm" id="start">
-<div class="lm-hero"><h1>Describe the part. We make it.</h1><p class="lm-lead">Designed, made and delivered across the UAE. You see the price before you order.</p></div><nav class="jump" aria-label="Modes"><a class="jc on" href="#casual">Quick start</a><a class="je" href="#eng">Engineering</a></nav><div class="modes" id="how"><section class="mode casual" id="casual" aria-labelledby="c-t"><div class="atm" aria-hidden="true"><img src="/media/lat/gyroid-1280.webp" fetchpriority="high" alt="" width="1280" height="720"><video muted playsinline preload="none" data-atm="gyroid"><source src="/media/lat/gyroid-720.webm" type="video/webm" media="(min-width:900px)"><source src="/media/lat/gyroid-720.mp4" type="video/mp4" media="(min-width:900px)"><source src="/media/lat/gyroid-360.mp4" type="video/mp4" media="(max-width:899px)"></video></div><p class="tagm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>Quick start</p><h2 id="c-t">Turn an idea into a shape you can hold</h2><p class="lm-ml">Write what you want, or send a picture. See a first result, change it, then have it printed.</p>
-<form class="lm-form" id="pf" method="get" action="https://app.dextroverse.io/try"><label for="pf-p">Your idea</label><textarea id="pf-p" name="prompt" maxlength="500" required rows="3" placeholder="A phone stand for my desk"></textarea><p class="lm-err" id="pf-err" role="status"></p><div class="lm-row"><button class="lm-go" type="submit">Show me</button><button class="photo" type="button" aria-disabled="true" aria-describedby="ph-s">Send a picture or a sketch <em id="ph-s">Coming</em></button></div><p class="hint">Write it the way you would say it. Sizes help when you have them.</p><p class="hint consent" id="cons" hidden>This picture goes to a partner service that builds the shape. Please choose objects and sketches, not photos of people.</p></form>
-<h3 class="lm-tl">Start from an example</h3><ul class="tiles" aria-label="Examples"><li><button class="tile" type="button" data-t="A wall hook for a bike helmet"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h40M20 6v8M44 6v8M32 14v16a8 8 0 1 0 8 8"/><circle cx="32" cy="10" r="2"/></svg></span><span>A hook for my bike helmet</span></button></li><li><button class="tile" type="button" data-t="A desk stand for a phone, angled for video calls"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40h44M18 40l8-26h14l-6 26M24 20h14"/></svg></span><span>A phone stand for video calls</span></button></li><li><button class="tile" type="button" data-t="A round lid for a 70 mm jar with a small handle"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="26" rx="22" ry="9"/><ellipse cx="32" cy="22" rx="22" ry="9"/><path d="M26 14h12"/></svg></span><span>A lid for a 70 mm jar</span></button></li><li><div class="tile soon"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="10" r="5"/><path d="M24 40c0-12 3-20 8-20s8 8 8 20M24 40h16M22 26l-6 8M42 26l6 8"/></svg></span><span>A desk dragon</span><em>Coming</em></div></li><li><div class="tile soon"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6h12M28 6c0 8-10 12-10 24 0 8 6 12 14 12s14-4 14-12C46 18 36 14 36 6"/></svg></span><span>A vase with a wave pattern</span><em>Coming</em></div></li><li><div class="tile soon"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36c0-10 6-16 14-16h8c8 0 14 6 14 16M20 20l-2-10 8 6M44 20l2-10-8 6"/><circle cx="26" cy="28" r="1.5"/><circle cx="38" cy="28" r="1.5"/></svg></span><span>A keychain cat</span><em>Coming</em></div></li></ul><p class="then">Then change it with a sentence, for example: make it 10 mm thicker. Or try again for a new shape.</p>
-<div class="next"><h3 class="lm-tl">What you see next</h3><div class="res"><span class="th"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40h44M18 40l8-26h14l-6 26M24 20h14"/></svg></span><div><p>Happy with it? Confirm, see the price and have it printed.</p><span class="again" aria-hidden="true">Try again</span></div></div><p class="hint">Check the size and the look, then confirm. You see the price before you order.</p></div>
-<div class="more"><p>Or pick something ready</p><ul><li><a href="https://app.dextroverse.io/shop">Browse the shop</a> <span>pick a size, see the price. Also in the shop: <a href="/clickers/">custom clickers</a>.</span></li></ul></div><p class="lm-note">Need exact sizes? Use Engineering. We check every size with you before we make the part.</p></section><section class="mode eng" id="eng" aria-labelledby="e-t"><div class="atm eng-atm" aria-hidden="true"><img src="/media/lat/cloud-1280.webp" alt="" width="1280" height="720"><video muted playsinline preload="none" data-atm="cloud"><source src="/media/lat/cloud-720.webm" type="video/webm" media="(min-width:900px)"><source src="/media/lat/cloud-720.mp4" type="video/mp4" media="(min-width:900px)"><source src="/media/lat/cloud-360.mp4" type="video/mp4" media="(max-width:899px)"></video></div><p class="tagm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v4M11 8v3M15 8v4M19 8v3"/></svg>Engineering</p><h2 id="e-t">Describe a product. We engineer it.</h2><p class="lm-ml">We find the real parts, design the product around them and check every size with you before anything is made.</p>
-<ol class="lm-steps"><li class="st"><span class="lm-n" aria-hidden="true">1</span><div><h3>We find real parts </h3><p>For each part you need to buy, we search UAE sellers first and list real products with a link when we find one. Each part shows its status: found, with its link, or flagged for you to choose.</p></div></li><li class="st"><span class="lm-n" aria-hidden="true">2</span><div><h3>We design around them </h3><p>Your product is built as one multi-part model around the sizes of those parts, then checked for fit, clearance and printer fit.</p></div></li><li class="st"><span class="lm-n" aria-hidden="true">3</span><div><h3>You watch it come together </h3><p>Open the exploded view and play the build step by step. The parts list updates as the research runs, with the price of the whole build.</p></div></li><li class="st soon"><span class="lm-n" aria-hidden="true">4</span><div><h3>Assembly manual <em class="cm">Coming</em></h3><p>A step-by-step guide with a cut list, a print list and a picture for every step.</p></div></li></ol>
-<div class="lm-ex"><div class="exfigs"><figure class="exfig"><img src="/img/dh-assembled-900.webp" srcset="/img/dh-assembled-900.webp 900w, /img/dh-assembled-1800.webp 1800w" sizes="(min-width:1000px) 360px, (min-width:640px) 45vw, 90vw" alt="The solar dog house, assembled from 22 parts: printed parts in teal, bought parts in grey, on a dark background" width="1800" height="1350" loading="lazy"><figcaption>Rendered image.</figcaption></figure><figure class="exfig"><img src="/img/dh-exploded-900.webp" srcset="/img/dh-exploded-900.webp 900w, /img/dh-exploded-1800.webp 1800w" sizes="(min-width:1000px) 360px, (min-width:640px) 45vw, 90vw" alt="The same 22 parts of the dog house, pulled apart" width="1800" height="1350" loading="lazy"><figcaption>The same 22 parts, exploded.</figcaption></figure></div>
-<div class="exbody"><h3>The solar dog house</h3><p>Built in FreeCAD from a short brief and refined in live sessions: 22 parts, 11 printed and 11 bought. It has a vaulted shell on a raised floor, a roof panel on a printed bracket, a sealed electronics box, a fan, a light, a feeder tray and an air-conditioner mount. Each printed part is checked against the printer sizes, and parts too big to print in one piece are flagged to split. In this first run the sizes of the bought parts were placeholders; the research step replaces them with real listings.</p><a class="lm-btn lm-off" role="link" aria-disabled="true">See the dog house <em class="cm">Coming</em></a>
-<h4 class="pl">From its parts list</h4><ul class="parts"><li><span>Electronics box</span><em class="pr">Printed</em></li><li><span>Box lid with gasket groove</span><em class="pr">Printed</em></li><li><span>LED porch-light bezel</span><em class="pr">Printed</em></li><li><span>Condensate drain spout</span><em class="pr">Printed</em></li><li><span>Solar panels, 2</span><em class="bt">Bought, size assumed</em></li><li><span>Fan, 120 mm class</span><em class="bt">Bought, size assumed</em></li><li><span>LED puck</span><em class="bt">Bought, size assumed</em></li><li><span>Compact pet AC</span><em class="bt">Bought, size assumed</em></li></ul></div></div>
-<ul class="items"><li><h3>Spare parts to measure</h3><p>Tell us what it fits and how big it must be. We read it back to you, then quote it.</p><a class="lm-btn" href="https://app.dextroverse.io/try">Describe a spare part <span aria-hidden="true">&rarr;</span></a></li><li><h3>Engineered products</h3><p>Describe the product. We research the parts, design around them and quote the whole build.</p><a class="lm-btn" href="https://app.dextroverse.io/product">Describe a product <span aria-hidden="true">&rarr;</span></a></li></ul><p class="acc">Engineering projects need an account. Sign in with an email code or Google.</p><p class="mat">Metal and resin printing, with the right partners. <em class="cm">Coming</em></p></section></div>
+<!-- One Blender world, one camera: scroll moves the camera (frames in /media/journey/crossing/<d|m>/), mist and sky drift by themselves.
+     Without WebGL, with reduced motion, or if the frames fail: these sections are the page, each with its still picture. Screen 6 is another place: the camera passes through mist there (data-cut). -->
+<div class="trip" data-nd="289" data-nm="289" data-rest="0,36,96,156,216,288" data-cut="246">
+  <canvas class="gl" role="img" aria-label=""></canvas>
+  <section class="scr" data-alt="A person on a rock edge; a thread of light floats from the hand over the mist and fades.">
+    <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="/media/journey/crossing/still/1-390.jpg 1x, /media/journey/crossing/still/1-780.jpg 2x"><img src="/media/journey/crossing/still/1-1440.jpg" srcset="/media/journey/crossing/still/1-1440.jpg 1440w, /media/journey/crossing/still/1-2880.jpg 2880w" sizes="100vw" alt="A person on a rock edge; a thread of light floats from the hand over the mist and fades." fetchpriority="high"></picture>
+    <div class="t"><h1>You see what could be.</h1><p>One idea is enough to begin.</p></div>
+  </section>
+  <section class="scr" data-alt="Closer to the person on the rock edge. The line of light from the hand now reaches out over the mist toward a far rock.">
+    <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="/media/journey/crossing/still/2-390.jpg 1x, /media/journey/crossing/still/2-780.jpg 2x"><img src="/media/journey/crossing/still/2-1440.jpg" srcset="/media/journey/crossing/still/2-1440.jpg 1440w, /media/journey/crossing/still/2-2880.jpg 2880w" sizes="100vw" loading="lazy" alt="Closer to the person on the rock edge. The line of light from the hand now reaches out over the mist toward a far rock."></picture>
+    <div class="t"><h2 data-br="2">Say it. <br class="pb">Watch it take&nbsp;shape.</h2><p>We listen, ask, and find out what it takes.</p></div>
+  </section>
+  <section class="scr" data-alt="Seen from the side: the line of light has crossed the gap and landed in the hands of the people waiting on the far rock.">
+    <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="/media/journey/crossing/still/3-390.jpg 1x, /media/journey/crossing/still/3-780.jpg 2x"><img src="/media/journey/crossing/still/3-1440.jpg" srcset="/media/journey/crossing/still/3-1440.jpg 1440w, /media/journey/crossing/still/3-2880.jpg 2880w" sizes="100vw" loading="lazy" alt="Seen from the side: the line of light has crossed the gap and landed in the hands of the people waiting on the far rock."></picture>
+    <div class="t"><h2>The right minds make it work.</h2><p>Designers, engineers and experts plan each piece and check it.</p></div>
+  </section>
+  <section class="scr" data-alt="Seen from the far rim, looking back across the gap. Four people with their backs to us build a flat crossing out from the rock: two carry a plate, one kneels at a joint, one stands holding a light. A line of light comes toward them over the mist from a small light on the cliff across, and the plates are laid along it.">
+    <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="/media/journey/crossing/still/4-390.jpg 1x, /media/journey/crossing/still/4-780.jpg 2x"><img src="/media/journey/crossing/still/4-1440.jpg" srcset="/media/journey/crossing/still/4-1440.jpg 1440w, /media/journey/crossing/still/4-2880.jpg 2880w" sizes="100vw" loading="lazy" alt="Seen from the far rim, looking back across the gap. Four people with their backs to us build a flat crossing out from the rock: two carry a plate, one kneels at a joint, one stands holding a light. A line of light comes toward them over the mist from a small light on the cliff across, and the plates are laid along it."></picture>
+    <div class="t"><h2>Makers make it real.</h2><p>Print shops and workshops build it, and ready-made parts complete it.</p></div>
+  </section>
+  <section class="scr" data-alt="The same two rocks, now joined by a bridge built from plates, posts and a slim arch, with a line of light along its middle. The person from the first screen has crossed most of it, two more people follow, and two makers wait on the far side.">
+    <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="/media/journey/crossing/still/5-390.jpg 1x, /media/journey/crossing/still/5-780.jpg 2x"><img src="/media/journey/crossing/still/5-1440.jpg" srcset="/media/journey/crossing/still/5-1440.jpg 1440w, /media/journey/crossing/still/5-2880.jpg 2880w" sizes="100vw" loading="lazy" alt="The same two rocks, now joined by a bridge built from plates, posts and a slim arch, with a line of light along its middle. The person from the first screen has crossed most of it, two more people follow, and two makers wait on the far side."></picture>
+    <div class="t"><h2>And there it is.</h2><p>Every piece, and a manual that shows how they go together.</p></div>
+  </section>
+  <section class="scr" data-alt="Many rock towers stand in a sea of mist under a pale dawn sky. Lines of light and slim crossings join them one to the next, far into the distance, and small figures walk along them.">
+    <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="/media/journey/crossing/still/6-390.jpg 1x, /media/journey/crossing/still/6-780.jpg 2x"><img src="/media/journey/crossing/still/6-1440.jpg" srcset="/media/journey/crossing/still/6-1440.jpg 1440w, /media/journey/crossing/still/6-2880.jpg 2880w" sizes="100vw" loading="lazy" alt="Many rock towers stand in a sea of mist under a pale dawn sky. Lines of light and slim crossings join them one to the next, far into the distance, and small figures walk along them."></picture>
+    <div class="t"><h2>Now imagine everyone building what could be.</h2><p>One thread connects us all, from the first idea to the finished thing.</p></div>
+  </section>
+  <span class="cap">Illustration.</span>
+</div>
+<div class="seam" aria-hidden="true"></div>
+<div class="cpart">
+<section class="hero" id="casual" data-alive="backdrop" aria-labelledby="h1">
+ <div class="lat" data-lat="membrane"><img class="alive-bleed" srcset="/media/lat/membrane-640.webp 640w, /media/lat/membrane-1280.webp 1280w" sizes="100vw" src="/media/lat/membrane-1280.webp" alt="" width="1280" height="720" loading="lazy"><video class="alive-bleed" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+ <div class="alive-clearzone" aria-hidden="true"></div>
+ <div class="wrap">
+  <div data-alive-calm="60">
+   <h2 id="h1">Describe the part. We make it.</h2>
+   <p class="lead">Designed, made and delivered across the UAE. You see the price before you&nbsp;order.</p>
+   <form class="ask" id="pf" method="get" action="https://app.dextroverse.io/try">
+    <label for="pf-p">Your idea</label>
+    <textarea id="pf-p" name="prompt" maxlength="500" required rows="3" placeholder="A bumper switch mount for my rover"></textarea>
+    <p class="err" id="pf-err" role="status"></p>
+    <div class="row"><button class="btn" type="submit">Show me</button><button class="btn ghost" type="button" aria-disabled="true" aria-describedby="ph-s">Send a picture or a sketch <em class="soon" id="ph-s">Coming</em></button></div>
+    <p class="hint">Write it the way you would say it. Sizes help when you have them.</p>
+   </form>
+  </div>
+  <figure class="stagecard" data-alive-part><img srcset="/media/c/bumpermount-600.webp 600w, /media/c/bumpermount-1200.webp 1200w" sizes="(max-width:860px) 100vw, 58vw" src="/media/c/bumpermount-1200.webp" alt="Bumper switch mount, L-shaped, with a switch pocket and two screw slots, concept" width="1200" height="900" loading="lazy"><figcaption>Concept</figcaption></figure>
+ </div>
 </section>
 
-<section class="wrap build" aria-labelledby="build-h">
+<section class="sec qs" id="quick" aria-labelledby="c-t"><div class="wrap" data-alive-calm="60">
+ <p class="tagm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>Quick start</p>
+ <h2 id="c-t">Turn an idea into a shape you can hold</h2>
+ <p class="ml">Write what you want, or send a picture. See a first result, change it, then have it printed.</p>
+ <h3 class="sub">Start from an example</h3>
+ <ul class="tiles" aria-label="Examples">
+  <li><button class="tile" type="button" data-t="A wall hook for a bike helmet"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h40M20 6v8M44 6v8M32 14v16a8 8 0 1 0 8 8"/></svg></span><span>A hook for my bike helmet</span></button></li>
+  <li><button class="tile" type="button" data-t="A desk stand for a phone, angled for video calls"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40h44M18 40l8-26h14l-6 26M24 20h14"/></svg></span><span>A phone stand for video calls</span></button></li>
+  <li><button class="tile" type="button" data-t="A bumper switch mount for my rover, L-shaped, with two screw slots"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h8v30h32v6H14z"/><path d="M16 12h4v10h-4M32 39h6M44 39h6"/></svg></span><span>A switch mount for my rover</span></button></li>
+  <li><div class="tile soon-t"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6c-2 4 0 6 4 6s6-2 4-6M24 40c0-12 3-20 8-20s8 8 8 20M24 40h16M22 26l-6 8M42 26l6 8"/></svg></span><span>A desk dragon <em class="soon">Coming</em></span></div></li>
+  <li><div class="tile soon-t"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6h12M28 6c0 8-10 12-10 24 0 8 6 12 14 12s14-4 14-12C46 18 36 14 36 6"/></svg></span><span>A vase with a wave pattern <em class="soon">Coming</em></span></div></li>
+  <li><div class="tile soon-t"><span class="im"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36c0-10 6-16 14-16h8c8 0 14 6 14 16M20 20l-2-10 8 6M44 20l2-10-8 6M25 28h2M37 28h2"/></svg></span><span>A keychain cat <em class="soon">Coming</em></span></div></li>
+ </ul>
+ <p class="hint">Then change it with a sentence, for example: make it 10 mm thicker. Or try again for a new shape.</p>
+ <h3 class="sub">What you see next</h3>
+ <div class="next"><span class="th"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40h44M18 40l8-26h14l-6 26M24 20h14"/></svg></span><div><p>Happy with it? Confirm, see the price and have it printed.</p><span class="again" aria-hidden="true">Try again</span></div></div>
+ <p class="hint">Check the size and the look, then confirm. You see the price before you order.</p>
+ <p class="hint">Need a part that fits something you already have? Use <a class="link" href="#eng">Engineering</a>. We check every size with you before we make the part.</p>
+</div></section>
+
+<section class="flow" id="how" aria-labelledby="how-h"><div class="pin">
+ <div class="lat" data-lat="gyroid"><img srcset="/media/lat/gyroid-640.webp 640w, /media/lat/gyroid-1280.webp 1280w" sizes="100vw" src="/media/lat/gyroid-1280.webp" alt="" width="1280" height="720" loading="lazy"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="scrim"></div>
+ <div class="wrap">
+ <h2 id="how-h">From your words to a part</h2>
+ <div class="flow-grid">
+  <ol class="steps" data-alive-calm="60">
+   <li class="step"><span class="n">Step 1 of 3</span><h3>Describe</h3><p>Say what you need, in your own words. We read it back and pick the size with you.</p>
+    <div class="ex"><b>Example</b><dl><dt>You write</dt><dd>A bumper switch mount for my rover</dd><dt>We read back</dt><dd>Bumper switch mount, L-shaped, 2 screw slots</dd></dl></div></li>
+   <li class="step"><span class="n">Step 2 of 3</span><h3>We find the printer</h3><p>Whatever the size, we find the right printer in the UAE and see the job through to delivery.</p></li>
+   <li class="step"><span class="n">Step 3 of 3</span><h3>You get a certificate</h3><p>Every piece comes with a certificate that records the exact design that was printed.</p></li>
+  </ol>
+  <figure class="zfig" data-alive-part><div class="zbox"><img srcset="/media/c/mount-900.webp 900w, /media/c/mount-1600.webp 1600w" sizes="(max-width:860px) 100vw, 50vw" src="/media/c/mount-1600.webp" alt="A bumper switch mount drawn in glowing lines" width="1600" height="900" loading="lazy"></div><figcaption>Concept: the bumper switch mount drawn in lines</figcaption></figure>
+ </div>
+ </div>
+</div></section>
+
+<section class="sec eng" id="eng" aria-labelledby="e-t">
+ <div class="lat" data-lat="cloud"><img src="/media/lat/cloud-1280.webp" alt="" width="1280" height="720" loading="lazy"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="scrim"></div>
+ <div class="wrap" data-alive-calm="60">
+ <p class="tagm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v4M11 8v3M15 8v4M19 8v3"/></svg>Engineering</p>
+ <h2 id="e-t">Describe a product. We engineer it.</h2>
+ <p class="ml">We find the real parts, design the product around them and check every size with you before anything is made.</p>
+ <ol class="esteps">
+  <li><span class="n">Step 1</span><h3>We find real parts</h3><p>For each part you need to buy, we search UAE sellers first and list real products with a link when we find one. Each part shows its status: found, with its link, or flagged for you to choose.</p></li>
+  <li><span class="n">Step 2</span><h3>We design around them</h3><p>Your product is built as one multi-part model around the sizes of those parts, then checked for fit, clearance and printer fit.</p></li>
+  <li><span class="n">Step 3</span><h3>You watch it come together</h3><p>Open the exploded view and play the build step by step. The parts list updates as the research runs, with the price of the whole build.</p></li>
+  <li class="later"><span class="n">Step 4</span><h3>Assembly manual <em class="soon">Coming</em></h3><p>A step-by-step guide with a cut list, a print list and a picture for every step.</p></li>
+ </ol>
+ <div class="dog">
+  <div class="figs">
+   <figure class="stagecard"><img src="/img/dh-assembled-900.webp" srcset="/img/dh-assembled-900.webp 900w, /img/dh-assembled-1800.webp 1800w" sizes="(min-width:861px) 30vw, (min-width:521px) 45vw, 90vw" alt="The solar dog house, assembled from 22 parts: printed parts in teal, bought parts in grey, on a dark background" width="1800" height="1350" loading="lazy"><figcaption>Rendered image.</figcaption></figure>
+   <figure class="stagecard"><img src="/img/dh-exploded-900.webp" srcset="/img/dh-exploded-900.webp 900w, /img/dh-exploded-1800.webp 1800w" sizes="(min-width:861px) 30vw, (min-width:521px) 45vw, 90vw" alt="The same 22 parts of the dog house, pulled apart" width="1800" height="1350" loading="lazy"><figcaption>The same 22 parts, exploded.</figcaption></figure>
+  </div>
+  <div>
+   <h3>The solar dog house</h3>
+   <p>Built in FreeCAD from a short brief and refined in live sessions: 22 parts, 11 printed and 11 bought. It has a vaulted shell on a raised floor, a roof panel on a printed bracket, a sealed electronics box, a fan, a light, a feeder tray and an air-conditioner mount. Each printed part is checked against the printer sizes, and parts too big to print in one piece are flagged to split. In this first run the sizes of the bought parts were placeholders; the research step replaces them with real listings.</p>
+   <a class="btn ghost" role="link" aria-disabled="true">See the dog house <em class="soon">Coming</em></a>
+   <h4>From its parts list</h4>
+   <ul class="plist"><li><span>Electronics box</span><em class="pr">Printed</em></li><li><span>Box lid with gasket groove</span><em class="pr">Printed</em></li><li><span>LED porch-light bezel</span><em class="pr">Printed</em></li><li><span>Condensate drain spout</span><em class="pr">Printed</em></li><li><span>Solar panels, 2</span><em class="bt">Bought, size assumed</em></li><li><span>Fan, 120 mm class</span><em class="bt">Bought, size assumed</em></li><li><span>LED puck</span><em class="bt">Bought, size assumed</em></li><li><span>Compact pet AC</span><em class="bt">Bought, size assumed</em></li></ul>
+  </div>
+ </div>
+ <ul class="doors">
+  <li><h3>Spare parts to measure</h3><p>Tell us what it fits and how big it must be. We read it back to you, then quote it.</p><a class="btn" href="https://app.dextroverse.io/try">Describe a spare part <span aria-hidden="true">&rarr;</span></a></li>
+  <li><h3>Engineered products</h3><p>Describe the product. We research the parts, design around them and quote the whole build.</p><a class="btn" href="https://app.dextroverse.io/product">Describe a product <span aria-hidden="true">&rarr;</span></a></li>
+ </ul>
+ <p class="fine">Engineering projects need an account. Sign in with an email code or Google.</p>
+ <p class="fine">Metal and resin printing, with the right partners. <em class="soon">Coming</em></p>
+ </div>
+</section>
+
+<section class="sec" id="certificate" aria-labelledby="cert-h">
+ <div class="lat" data-still><img src="/media/lat/gyroid-s1.webp" alt="" width="1280" height="720" loading="lazy"></div><div class="scrim"></div>
+ <div class="wrap"><div class="cert-grid">
+  <div data-alive="reveal" data-alive-calm="60"><h2 id="cert-h">A certificate with every part</h2><p class="lead">Here is a layout sample of what it lists.</p></div>
+  <div class="cert" data-alive="lift" data-alive-part><div class="in"><p class="tag">Layout sample, not a real certificate. A real one shows the details of your part.</p>
+   <dl><dt>Part</dt><dd>Bumper switch mount, L-shaped, 40 mm wide, 6 mm thick</dd><dt>Material</dt><dd>PLA</dd><dt>Design</dt><dd>A code that identifies the exact design file that was printed</dd><dt>Printed by</dt><dd>The printer that made your part</dd></dl></div></div>
+ </div></div>
+</section>
+
+<section class="partsband" id="ready" aria-labelledby="ready-h">
+ <div class="lat" data-still><img srcset="/media/c/mount-900.webp 900w, /media/c/mount-1600.webp 1600w" sizes="100vw" src="/media/c/mount-1600.webp" alt="" width="1600" height="900" loading="lazy"></div><div class="scrim"></div>
+ <div class="wrap"><div class="find">
+  <div><h2 id="ready-h">Or pick something ready</h2>
+  <p class="lead" data-alive-calm="60" style="max-width:30em">Browse the shop: pick a size and see the price before you order. Also in the shop: custom clickers.</p></div>
+  <div class="row" data-alive-calm="60"><a class="btn" href="/shop/">Browse the shop</a><a class="btn ghost" href="/clickers/">Custom clickers</a></div>
+ </div></div>
+</section>
+
+<section class="build" aria-labelledby="build-h"><div class="wrap">
   <p class="build-label" id="build-h">What we are building</p>
 <section class="dx" id="dx" aria-label="How the Dextroverse platform works">
 <style>
@@ -79,7 +207,7 @@
 .dx-ctl{margin-top:2px;text-align:left}
 /* snug: the whole diagram plus Pause fits one viewport; floor 720px keeps text >=13.8px */
 .dx:not(.dx-phone) .dx-stage,.dx:not(.dx-phone) .dx-ctl{width:max(min(100%,calc((100vh - 80px)*var(--arn,1.576))),min(100%,720px));margin-left:auto;margin-right:auto}
-.dx-ctl button{font:500 14px Jura,system-ui,sans-serif;color:var(--dx-dim);background:transparent;border:1px solid var(--dx-line);border-radius:8px;padding:8px 14px;min-height:36px;cursor:pointer}
+.dx-ctl button{font:500 14px Jura,system-ui,sans-serif;color:var(--dx-dim);background:transparent;border:1px solid var(--dx-line);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
 .dx-ctl button:hover{color:var(--dx-mist);border-color:var(--dx-violet)}
 .dx-ctl button:focus-visible{outline:2px solid var(--dx-lumen);outline-offset:2px}
 .dx.dx-static .dx-ctl{display:none}
@@ -143,12 +271,12 @@ const NF=13,fname=k=>'/diagram/frames/f'+String(k).padStart(2,'0')+'.webp';
 const F={p:0,target:0,auto:'idle',loaded:false,raf:0,imgs:[],ready:0,t0:0,user:false,force:false,hit:null,knob:null,k0:0,k1:0};
 /* ---------- layout ---------- */
 function layout(phone){
- if(!phone)return{phone,W:1040,H:660,cx:318,cy:330,cr:84,Rp:312,R:212,
+ if(!phone)return{phone,W:1040,H:660,cx:318,cy:330,cr:84,bw:86,bh:60,br:24,bo:11,Rp:312,R:212,
   img:{x:640,y:128,w:380,h:325},track:{x0:735,x1:945,y:478},yp:{x:830,y:544},cap:{x:830,y:582},fs:20.5,
   nodes:[[140,60],[140,60],[168,82],[200,108],[164,60],[140,60]],
   anchors:[{x:318,y:330,sx:230,sy:230},{x:830,y:300,sx:200,sy:220},{x:560,y:320,sx:170,sy:60}],
   fine:{cx:830,cy:296,rx:215,ry:225,sp:22},streams:[[402,318,520,308,570,286,660,286],[404,330,520,330,570,320,662,320],[402,342,520,352,570,356,660,356]]};
- return{phone,W:340,H:912,cx:170,cy:368,cr:64,Rp:104,fs:16,
+ return{phone,W:340,H:912,cx:170,cy:368,cr:64,bw:76,bh:56,br:22,bo:14,Rp:104,fs:16,
   img:{x:0,y:514,w:340,h:290},yp:{x:170,y:838},cap:{x:170,y:874},
   chips:[{w:112,h:38,side:'L',y:30,edge:150,lane:166,ang:250},{w:112,h:38,side:'R',y:60,edge:190,lane:174,ang:285},{w:124,h:56,side:'R',y:146,edge:196,lane:178,ang:295},{w:140,h:80,side:'L',y:112,edge:156,lane:162,ang:240},{w:118,h:38,side:'L',y:196,edge:156,lane:158,ang:255},{w:108,h:38,side:'R',y:222,edge:188,lane:182,ang:300}],
   anchors:[{x:170,y:368,sx:150,sy:150},{x:170,y:660,sx:160,sy:140},{x:170,y:140,sx:70,sy:120}],
@@ -198,17 +326,22 @@ function build(phone){
  $('linearGradient',{id:'dxhb',x1:0,y1:0,x2:0,y2:1},dfs,`<stop offset="0" stop-color="${C.lumen}"/><stop offset="1" stop-color="${C.violet}"/>`);
  $('radialGradient',{id:'dxcg',cx:.5,cy:.4,r:.7},dfs,`<stop offset="0" stop-color="#2b2670"/><stop offset="1" stop-color="${C.panel}"/>`);
  const ringG=$('g',{},gx);
- $('circle',{class:'dr',pathLength:1,style:'--d:.2s',cx:L.cx,cy:L.cy,r:L.Rp,fill:'none',stroke:C.violet,'stroke-opacity':.8,'stroke-width':phone?1.4:1.8},ringG);
+ /* rounded box centred on the core, half-width w, half-height h, corner r (mbk 11-23: boxes around "AI orchestration") */
+ const box=(w,h,r,a,g)=>$('rect',{x:L.cx-w,y:L.cy-h,width:2*w,height:2*h,rx:r,...a},g);
+ if(phone){box(L.Rp,L.Rp,36,{class:'dr',pathLength:1,style:'--d:.2s',fill:'none',stroke:C.violet,'stroke-opacity':.8,'stroke-width':1.4},ringG);
+  box(L.Rp,L.Rp,36,{class:'in',style:'--d:.6s',fill:'none',stroke:C.violet,'stroke-opacity':.9,'stroke-width':2.6,'stroke-linecap':'round','stroke-dasharray':'0 10'},ringG)}
+ else{
+ $('circle',{class:'dr',pathLength:1,style:'--d:.2s',cx:L.cx,cy:L.cy,r:L.Rp,fill:'none',stroke:C.violet,'stroke-opacity':.8,'stroke-width':1.8},ringG);
  const rd=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2;rd.push(`M${r1(L.cx+L.Rp*Math.cos(a))} ${r1(L.cy+L.Rp*Math.sin(a))}h0`)}
- $('path',{class:'in',style:'--d:.6s',d:rd.join(''),stroke:C.violet,'stroke-opacity':.9,'stroke-width':phone?2.6:3.2,'stroke-linecap':'round',fill:'none'},ringG);
- if(!phone)$('circle',{class:'in',style:'--d:.7s',cx:L.cx,cy:L.cy,r:L.Rp+10,fill:'none',stroke:C.violet,'stroke-opacity':.3,'stroke-width':1,'stroke-dasharray':'1 9'},ringG);
- if(!phone)$('circle',{class:'dr',pathLength:1,style:'--d:.4s',cx:L.cx,cy:L.cy,r:L.R,fill:'none',stroke:'#5a5ea6','stroke-opacity':.6,'stroke-width':1},ringG);
+ $('path',{class:'in',style:'--d:.6s',d:rd.join(''),stroke:C.violet,'stroke-opacity':.9,'stroke-width':3.2,'stroke-linecap':'round',fill:'none'},ringG);
+ $('circle',{class:'in',style:'--d:.7s',cx:L.cx,cy:L.cy,r:L.Rp+10,fill:'none',stroke:C.violet,'stroke-opacity':.3,'stroke-width':1,'stroke-dasharray':'1 9'},ringG);
+ $('circle',{class:'dr',pathLength:1,style:'--d:.4s',cx:L.cx,cy:L.cy,r:L.R,fill:'none',stroke:'#5a5ea6','stroke-opacity':.6,'stroke-width':1},ringG)}
  const linesG=$('g',{fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},gx),pulses=$('g',{},gx),sats=$('g',{},gx);
  D.paths=[];
  if(!phone){D.ln=ROLES.map((_,i)=>$('line',{class:'dr',pathLength:1,style:`--d:${.8+i*.1}s;transform-origin:${L.cx}px ${L.cy}px`,x1:L.cx+L.R,y1:L.cy,x2:L.cx,y2:L.cy,stroke:C.lumen,'stroke-opacity':.55,'stroke-width':1.6},linesG));
   D.sat=[0,1,2].map(()=>$('circle',{r:3.6,cx:L.cx+L.R,cy:L.cy,fill:C.lumen,style:`transform-origin:${L.cx}px ${L.cy}px`},sats));}
  else{
-  D.chips=L.chips.map((c,i)=>{const ex=c.edge,ys=250,e=L.cr,ax=L.cx+e*Math.cos(c.ang*Math.PI/180),ay=L.cy+e*Math.sin(c.ang*Math.PI/180);
+  D.chips=L.chips.map((c,i)=>{const ex=c.edge,ys=250,e=L.cr,ax=L.cx+e*Math.cos(c.ang*Math.PI/180),ay=L.cy-L.bh;
    const d=`M${ex} ${c.y}H${c.lane}V${ys}C${c.lane} ${ys+34},${ax} ${ay-46},${ax} ${ay}`;D.paths.push(d);
    $('path',{d,stroke:C.lumen,'stroke-opacity':.14,'stroke-width':5},linesG);
    $('path',{class:'dr',pathLength:1,style:`--d:${.8+i*.1}s`,d,stroke:C.lumen,'stroke-opacity':.7,'stroke-width':1.3},linesG);
@@ -224,9 +357,8 @@ function build(phone){
   const p=$('path',{d});const n=Math.ceil(p.getTotalLength()/3),a=[];for(let k=0;k<=n;k++){const o=p.getPointAtLength(p.getTotalLength()*k/n);a.push([o.x,o.y])}p.remove();D.sa.push(a)});
  /* core */
  const core=$('g',{class:'in',style:'--d:.5s'},gx);
- D.rt1=$('g',{style:`transform-origin:${L.cx}px ${L.cy}px`},core);$('circle',{cx:L.cx,cy:L.cy,r:L.cr*1.22,fill:'none',stroke:C.lumen,'stroke-width':1.4,'stroke-dasharray':'2 9','stroke-linecap':'round'},D.rt1);
- D.rt2=$('g',{style:`transform-origin:${L.cx}px ${L.cy}px`},core);$('circle',{cx:L.cx,cy:L.cy,r:L.cr*.88,fill:'none',stroke:C.violet,'stroke-width':1.4,'stroke-dasharray':'26 14'},D.rt2);
- $('circle',{cx:L.cx,cy:L.cy,r:L.cr,fill:'url(#dxcg)',stroke:C.lumen,'stroke-width':2.2},core);
+ D.rt1=box(L.bw+L.bo,L.bh+L.bo,L.br+L.bo,{fill:'none',stroke:C.lumen,'stroke-width':1.4,'stroke-dasharray':'2 9','stroke-linecap':'round'},core);
+ box(L.bw,L.bh,L.br,{fill:'url(#dxcg)',stroke:C.lumen,'stroke-width':2.2},core);
  const big=phone?30:40,sm=phone?15.2:20.5;
  $('text',{x:L.cx,y:L.cy-sm*.1,'text-anchor':'middle','font-size':big,style:`fill:${C.lumen}`},core,'AI');
  $('text',{x:L.cx,y:L.cy+sm*1.25+big*.2,'text-anchor':'middle','font-size':sm},core,'orchestration');
@@ -333,7 +465,7 @@ function update(tt){
  }
  D.bp.forEach((g,k)=>{const f=(tt/3.2+k/3)%1,a=D.sa[k],p=a[Math.min(a.length-1,Math.floor(f*(a.length-1)))];
   pul(g,p[0],p[1],f)});
- rot(D.rt1,tt*6);rot(D.rt2,-tt*9);
+ D.rt1.style.strokeDashoffset=(-tt*9%11).toFixed(2);
  if(!isStatic())ambient(D,tt);
 }
 function loop(ts){
@@ -364,7 +496,7 @@ function init(){
 btn.addEventListener('click',()=>setPaused(!paused));
 /* animate (rAF) only while the diagram is actually on screen; its frames are fetched a little earlier */
 new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;document.body.classList.toggle('dx-view',visible);if(visible){loadFrames();startAuto()}sync()},{threshold:0,rootMargin:'0px'}).observe(root);
-new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){loadFrames();o.disconnect()}},{rootMargin:'200px 0px'}).observe(root);
+new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){loadFrames();o.unobserve(root)}},{rootMargin:'200px 0px'}).observe(root);
 document.addEventListener('visibilitychange',sync);
 new MutationObserver(()=>{const a=document.documentElement.classList.contains('alive-paused');if(a!==paused)setPaused(a)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 mq.addEventListener('change',()=>{running=false;cancelAnimationFrame(raf);init()});
@@ -375,8 +507,24 @@ window.__diagram={get F(){return F},get running(){return running},get t(){return
 </script>
 </section>
   <p class="build-note">Whatever the size, we find the right printer in the UAE and see the job through to delivery. Print shops, designers and experts can join as partners. <a class="tl" data-alive="link" href="https://wa.me/971504556912?text=Hello%2C%20I%20would%20like%20to%20join%20as%20a%20partner.">Join as a partner</a></p>
-</section>
+</div></section>
+
+<section class="sec contact" id="contact" aria-labelledby="ct-h"><div class="wrap">
+ <h2 id="ct-h">Contact</h2>
+ <p class="lead" data-alive-calm="60">Write to us about a part or an order.</p>
+ <div class="row"><a href="mailto:hello@dextroverse.io">hello@dextroverse.io</a><a href="https://wa.me/971504556912?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20a%20part.">WhatsApp</a><a href="https://instagram.com/dextroverse3d">Instagram</a></div>
+</div></section>
+</div>
 </main>
+<footer class="foot">
+  <div class="lat" data-still aria-hidden="true"><img src="/media/lat/gyroid-s2.webp" alt="" width="1280" height="720" loading="lazy"></div>
+  <div class="foot-grid">
+    <div><a class="brand" href="/" aria-label="Dextroverse home"><img src="/brand/mark.png" alt="" width="32" height="27"><img src="/brand/wordmark-white.png" alt="Dextroverse" width="115" height="13"></a></div>
+    <nav aria-label="Footer"><h2>Order</h2><a href="/shop/">Browse the shop</a><a href="https://app.dextroverse.io/try">Describe what you need</a><a href="/#how">Where to start</a></nav>
+    <nav aria-label="Contact"><h2>Talk to us</h2><a href="mailto:hello@dextroverse.io">hello@dextroverse.io</a><a href="https://wa.me/971504556912?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20a%20part.">WhatsApp</a><a href="https://instagram.com/dextroverse3d">Instagram</a></nav>
+  </div>
+  <p class="legal">&copy; Dextroverse &middot; <a href="/privacy/">Privacy</a></p>
+</footer>
 <script>
 // maxlength=500 counts a newline as 1 char but the form sends CRLF; the app must normalise and enforce the limit server-side.
 (function(){var f=document.getElementById('pf'),t=document.getElementById('pf-p'),e=document.getElementById('pf-err');
@@ -386,15 +534,6 @@ t.addEventListener('input',function(){e.textContent=''});
 t.addEventListener('invalid',function(ev){ev.preventDefault();e.textContent='Describe your part first';t.focus()});
 })();
 </script>
-<script src="/js/landing.js" defer></script><script src="/js/nav.js"></script><script src="/js/lat.js"></script><script src="/js/alive.js" defer></script>
-<footer class="foot">
-  <div class="foot-band" aria-hidden="true"><div class="lat"><img src="/media/lat/gyroid-s2.webp" alt="" width="1280" height="720" loading="lazy"></div></div>
-  <div class="foot-grid">
-    <div><a class="brand" href="/"><img src="/brand/mark.png" alt="" width="32" height="27"><img src="/brand/wordmark-white.png" alt="Dextroverse" width="115" height="13"></a></div>
-    <nav aria-label="Footer"><h2>Order</h2><a href="https://app.dextroverse.io/shop">Browse the shop</a><a href="https://app.dextroverse.io/try">Describe what you need</a><a href="/#how">Where to start</a></nav>
-    <nav aria-label="Contact"><h2>Talk to us</h2><a href="mailto:hello@dextroverse.io">hello@dextroverse.io</a><a href="https://wa.me/971504556912?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20a%20part.">WhatsApp</a><a href="https://instagram.com/dextroverse3d">Instagram</a></nav>
-  </div>
-  <p class="legal">&copy; Dextroverse &middot; <a href="/privacy/">Privacy</a></p>
-</footer>
+<script src="/js/crossing.js" defer></script><script src="/js/landing.js" defer></script><script src="/js/nav.js"></script><script src="/js/lat.js" defer></script><script src="/js/alive.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "39279fbf3c28419c92095501a5f7bce7"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

@@ -35,7 +35,7 @@ function draw(root){
   if(lopts&&lbtn){if(lopts.dataset.k!==k){lopts.dataset.k=k;buildList(k,l);lopts.hidden=true}else{var r=lopts.querySelector('[value='+l+']');if(r)r.checked=true}}
   if(special)special.hidden=!(k==='grey'||k==='purple');
   var n=s.length,W=60+n*74,h=defs(id),dk=k==='black';
-  h+='<g fill="none" stroke="'+PAL.grey+'" stroke-width="3"><circle cx="30" cy="40" r="20"/><path d="M50 40H'+(W-8)+'" stroke-width="2"/></g>';
+  h+='<g fill="none" stroke="'+PAL.grey+'" stroke-width="3"><rect x="6" y="28" width="44" height="24" rx="10"/><path d="M50 40H'+(W-8)+'" stroke-width="2"/></g>';
   for(var i=0;i<n;i++){var x=62+i*74;
    h+='<g><rect x="'+x+'" y="22" width="64" height="86" rx="8" fill="'+fill(k)+'"'+(dk?' stroke="'+PAL.grey+'" stroke-width="2"':'')+'/><circle cx="'+(x+32)+'" cy="40" r="6" fill="#14132a" stroke="'+(dk?PAL.grey:'#14132a')+'" stroke-width="1.5"/>'
     +'<text x="'+(x+32)+'" y="92" text-anchor="middle" font-family="Jura,sans-serif" font-weight="500" font-size="40" fill="'+PAL[l]+'">'+esc(s[i])+'</text></g>'}

@@ -1,0 +1,55 @@
+@font-face{font-family:Jura;src:url(/fonts/jura-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Jura;src:url(/fonts/jura-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--ink:#0b0a1b;--ink-85:rgb(11 10 27/.85);--mist:#e6eaee}
+*{box-sizing:border-box}
+/* home page: this sheet loads after /c.css and is scoped to the one header (.hd) and the trip; the sections below keep direction C */
+.trip{color:var(--ink);font:500 15px/1.5 Jura,ui-sans-serif,system-ui,sans-serif}
+.trip{background:var(--mist)}
+/* one header: C's header (sizes, labels, Menu, 44px targets), fixed; light ink over the film (.lt), C's dark bar from the seam on */
+.top.hd{position:fixed;top:0;z-index:40;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .3s,border-color .3s,color .3s}
+.hd a{white-space:nowrap}.hd .w{filter:none;transition:filter .3s}
+.hd.lt{color:var(--ink);background:transparent;border-color:transparent}
+.hd.lt .w{filter:brightness(0);opacity:.92}
+.hd.lt nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hd.lt .menu-btn{color:var(--ink);background:rgb(255 255 255/.55);border-color:var(--ink)}
+.hd.lt .pausebtn{color:var(--ink);background:rgb(255 255 255/.55);border-color:rgb(11 10 27/.5)}.hd.lt .pausebtn::before{color:var(--ink)}
+.hd a:focus-visible,.hd button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.t a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html:not(.film) .hd.lt{background:var(--mist);border-color:rgb(11 10 27/.08)}   /* stills (reduced motion, no WebGL): a mist bar keeps the links readable over rock */
+@media(max-width:860px){
+  .hd.lt nav{background:var(--mist);border-color:rgb(11 10 27/.12)}.hd.lt nav a{border-color:rgb(11 10 27/.12)}
+}
+#casual{scroll-margin-top:0}.cpart [id]:not(#casual){scroll-margin-top:84px}
+.trip:has(img.nf) .cap{display:none}   /* no caption over a still that failed (the general img.nf rule is in /c.css) */
+.trip{position:relative}
+.scr{position:relative;overflow:hidden;aspect-ratio:16/9;min-height:100svh;min-width:0;max-width:100%;container-type:inline-size}   /* min-width:0 stops min-height transferring through the ratio into a 1600px-wide screen */
+.pb{display:none}.still{overflow:hidden}.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;color:transparent}
+.t{position:absolute;z-index:2;left:7.5%;top:13%;right:24%}
+.t::before{content:"";position:absolute;z-index:-1;inset:-44px -100px;background:radial-gradient(closest-side,rgb(255 255 255/.35),transparent)}
+.trip h1,.trip h2{font:300 clamp(34px,3.9cqw,64px)/1.1 Jura,sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
+.t p{font:500 20px/1.5 Jura,sans-serif;margin:13px 0 0;text-wrap:balance;color:var(--ink-85)}
+.cap{position:absolute;z-index:2;right:1.5vw;bottom:1vw;font:500 12px/1 Jura,sans-serif;color:var(--ink-85);padding:4px 7px;border-radius:4px;background:rgb(255 255 255/.62)}
+@media (max-aspect-ratio:4/5){
+  .scr{aspect-ratio:390/844}
+  .t{left:26px;right:26px;top:96px}.t::before{inset:-31px -39px}.trip h1,.trip h2{line-height:1.2}.t p{font-size:17px;margin-top:14px}.cap{right:16px;bottom:12px}.pb{display:inline}
+}
+/* film: a fixed canvas under the page; each screen is one window of scroll plus travel, words ride with the page */
+.film .gl{position:fixed;inset:0;width:100vw;height:100lvh;display:block;z-index:0}
+.gl{display:none}
+.film .scr{aspect-ratio:auto;height:150lvh;overflow:visible;background:none}
+.film .scr:last-of-type{height:100lvh}
+.film .t{position:fixed;top:13lvh;container-type:normal;opacity:0;visibility:hidden}
+.film .scr .still{display:none}
+.film .scr:first-of-type .still{display:block;position:fixed;inset:0;z-index:0;transition:opacity .5s}
+.film.live .scr:first-of-type .still{opacity:0;pointer-events:none}
+.film .trip .cap{position:fixed}
+.film .trip h1 .ln,.film .trip h2 .ln{display:block;color:rgb(11 10 27/var(--f,1))}
+.film .t p{opacity:var(--pf,1);transform:translateY(calc((1 - var(--pf,1)) * 14px))}
+.film .trip h1,.film .trip h2{font-size:clamp(34px,3.9vw,64px)}
+/* seam: the mist fades into C's ink over a band, then direction C follows, opaque and above the fixed canvas and words */
+.seam{position:relative;z-index:6;height:60lvh;margin-top:-30svh;pointer-events:none;background:linear-gradient(rgb(11 10 27/0),rgb(11 10 27/.55) 45%,var(--bg))}
+.film .seam{margin-top:0}
+.cpart,.foot{position:relative;z-index:6;background:var(--bg)}
+.cpart .hero .lat{-webkit-mask-image:linear-gradient(transparent,#000 min(30vh,240px),#000 calc(100% - 80px),transparent);mask-image:linear-gradient(transparent,#000 min(30vh,240px),#000 calc(100% - 80px),transparent)}   /* the hero's backdrop rises out of the seam's ink, no edge */
+html:not(.film) .seam{background:linear-gradient(rgb(11 10 27/0),var(--bg) 50%)}   /* stills: the band starts over the last picture and is fully ink where the picture ends */
+html:not(.film) .trip>.cap{bottom:calc(30svh + 12px)}   /* stills: the caption sits above the seam band, never ghosted under its ink */

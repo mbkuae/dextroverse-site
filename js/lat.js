@@ -1,34 +1,23 @@
-/* One lattice video plays at a time; offscreen ones pause; 3 loops then rest; shared pause control. */
+/* Lattice backgrounds: one video plays at a time, lazy, paused offscreen, 3 loops then stop, shared pause control. */
 (function(){
-var rm=matchMedia('(prefers-reduced-motion:reduce)'),root=document.documentElement,btn=document.getElementById('motion');
-var vids=[].slice.call(document.querySelectorAll('.lat video,.atm video'));
-var sd=!!(navigator.connection&&(navigator.connection.saveData||/(^|-)2g$/.test(navigator.connection.effectiveType||'')));
-function off(){return rm.matches||sd||location.search.indexOf('still')>-1}
-if(!off()&&!vids.length){if(btn)btn.hidden=false;return}
-if(off()||!vids.length){if(document.getElementById('chip'))document.getElementById('chip').hidden=true;root.classList.add('nomotion');if(btn)btn.hidden=true;return}
-var chip=document.getElementById('chip'),paused=false,ratio=new Map(),loops=new Map();
-vids.forEach(function(v){ratio.set(v,0);loops.set(v,0);
- v.addEventListener('playing',function(){v.parentNode.classList.add('on')});
- v.addEventListener('ended',function(){var n=loops.get(v)+1;loops.set(v,n);if(n<3&&!paused&&best()===v){v.currentTime=0;v.play().catch(function(){})}else if(n>=3)v.parentNode.classList.remove('on')});
- v.addEventListener('error',function(){v.parentNode.classList.remove('on')},true)});
-var hover=null;
-function best(){if(document.hidden)return null;if(hover)return hover;var b=null,r=.3;vids.forEach(function(v){if(ratio.get(v)>r){r=ratio.get(v);b=v}});
- /* wide layout: both landing modes are on screen, Quick start's video wins unless the pointer is over Engineering */
- var q=vids.filter(function(v){return v.dataset.atm==='gyroid'})[0];if(q&&innerWidth>=900&&ratio.get(q)>.25)return q;return b}
-document.addEventListener('visibilitychange',function(){pick()});
-document.querySelectorAll('.mode').forEach(function(m){var v=m.querySelector('.atm video');if(!v)return;
- m.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hover=v;pick()}});m.addEventListener('pointerleave',function(){hover=null;pick()})});
-var coarse=matchMedia('(pointer:coarse),(hover:none)').matches,scrolling=false,st=0;
-/* touch: the hero video holds still while the page scrolls and resumes when it settles */
-if(coarse)addEventListener('scroll',function(){if(!scrolling){scrolling=true;vids.forEach(function(v){v.pause()})}clearTimeout(st);st=setTimeout(function(){scrolling=false;pick()},250)},{passive:true});
-function pick(){if(!started||scrolling)return;var b=best();vids.forEach(function(v){if(v!==b&&!v.paused)v.pause()});
- if(b&&!paused&&b.paused&&loops.get(b)<3){b.preload='auto';var p=b.play();if(p)p.catch(function(){})}}
-var started=false;addEventListener('load',function(){setTimeout(function(){started=true;pick()},800)});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){ratio.set(e.target,e.isIntersecting?e.intersectionRatio:0)});pick()},{threshold:[0,.1,.2,.3,.4,.5,.6,.8,1]});
-vids.forEach(function(v){io.observe(v)});
-if(chip&&btn){chip.addEventListener('click',function(){btn.click()});new IntersectionObserver(function(es){chip.hidden=es[0].isIntersecting||root.classList.contains('nomotion')}).observe(btn)}
-function label(){if(chip){chip.textContent=paused?'Play':'Pause';chip.setAttribute('aria-label',paused?'Play motion':'Pause motion')}if(!btn)return;btn.querySelector('.w').textContent=paused?'Play':'Pause';btn.setAttribute('aria-label',paused?'Play motion':'Pause motion');btn.setAttribute('aria-pressed',paused)}
-function sync(){var p=root.classList.contains('alive-paused');if(p===paused)return;paused=p;if(paused)vids.forEach(function(v){v.pause()});else{vids.forEach(function(v){loops.set(v,0)});pick()}label()}
-if(btn){btn.hidden=false;new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});sync()}
-rm.addEventListener('change',function(){if(rm.matches){vids.forEach(function(v){v.pause()});root.classList.add('nomotion');if(btn)btn.hidden=true}else{root.classList.remove('nomotion');if(btn)btn.hidden=false;pick()}});
+var rm=matchMedia('(prefers-reduced-motion:reduce)'),els=[].slice.call(document.querySelectorAll('.lat[data-lat]')),
+ still=/[?&]still/.test(location.search),sd=!!(navigator.connection&&navigator.connection.saveData),paused=document.documentElement.classList.contains('alive-paused');
+var ratios=new Map(),pb=document.querySelector('[data-alive-pause]');
+if(pb){var pl=pb.querySelector('.pl');var lab=function(){var w=pb.getAttribute('aria-pressed')==='true'?'Play':'Pause';if(pl)pl.innerHTML=w+'<span class="pm"> motion</span>';pb.setAttribute('aria-label',w+' motion')};lab();new MutationObserver(lab).observe(pb,{attributes:true,attributeFilter:['aria-pressed']})}
+if(sd||still)document.documentElement.classList.add('lat-off');
+if(!els.length||still||sd)return;
+function prep(el){var v=el.querySelector('video');if(v.dataset.ready)return v;v.dataset.ready='1';var b='/media/lat/'+el.dataset.lat+'-';
+ if(innerWidth<700){v.src=b+'360.mp4'}else{[['720.webm','video/webm'],['720.mp4','video/mp4']].forEach(function(s){var e=document.createElement('source');e.src=b+s[0];e.type=s[1];v.appendChild(e)})}
+ v.loop=true;v.dataset.n='0';var last=0;
+ v.addEventListener('playing',function(){el.classList.add('on')});
+ v.addEventListener('timeupdate',function(){if(v.currentTime+.5<last){var n=+v.dataset.n+1;v.dataset.n=n;if(n>=3)v.loop=false}last=v.currentTime});
+ v.load();return v}
+function best(){var b=null,r=0;els.forEach(function(e){var x=ratios.get(e)||0;if(x>r){r=x;b=e}});return b}
+function sync(){var b=document.hidden?null:best();els.forEach(function(e){var v=e.querySelector('video');if(e!==b||paused||rm.matches){if(v.dataset.ready&&!v.paused)v.pause()}});
+ if(b&&!paused&&!rm.matches){var v=prep(b);if(v.ended||(!v.loop&&+v.dataset.n>=3))return;var p=v.play();if(p)p.catch(function(){})}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){ratios.set(e.target,e.isIntersecting?e.intersectionRatio+.001:0)});sync()},{threshold:[0,.1,.25,.5,.75,1],rootMargin:'200px 0px'});
+els.forEach(function(e){io.observe(e)});
+new MutationObserver(function(){var p=document.documentElement.classList.contains('alive-paused');if(p===paused)return;paused=p;if(!p)els.forEach(function(e){var v=e.querySelector('video');if(v.dataset.ready){v.dataset.n='0';v.loop=true}});sync()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',sync);
+(rm.addEventListener?rm.addEventListener('change',sync):rm.addListener(sync));
 })();
