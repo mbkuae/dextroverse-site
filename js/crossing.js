@@ -3,21 +3,21 @@
    them and two layers of light and shade drift across at different speeds. Play runs the story without scrolling.
    Without WebGL, with reduced motion, or when the frames fail, the stacked still pictures in the HTML are the page. */
 // Header and the "Get a price" button, with reduced motion too: one header (light over the film, dark from the seam on), and
-// the button stays on screen (header on desktop, bottom of the screen on phone) except while screen 1's own button or the form shows.
+// the button stays on screen (header on desktop, bottom of the screen on phone) from the moment the form has scrolled away. The film
+// plays without it (screen 1 has its own button), so nothing sits on the pictures; it comes in with the part of the page about ordering.
 (() => {
   const root = document.documentElement, hd = document.querySelector('.top.hd'), seam = document.querySelector('.seam'); if (!hd || !seam) return;
-  const pf = document.getElementById('pf'), b0 = document.querySelector('.trip .t .btn');
+  const pf = document.getElementById('pf');
   const prim = [...document.querySelectorAll('.cpart .btn:not(.ghost)')].filter(e => !pf || !pf.contains(e));
   const set = () => {
     const r = seam.getBoundingClientRect(), H = innerHeight;
     hd.classList.toggle('lt', r.top + r.height * .12 > hd.offsetHeight);
     root.classList.toggle('dusk', r.top + r.height * .25 < H - 60);   // the phone button sits over ink from here on
-    const f = pf && pf.getBoundingClientRect(), b = b0 && b0.getBoundingClientRect();
-    root.classList.toggle('dock', r.bottom < H - 60);                 // page colour behind the phone button once the film has gone
+    const f = pf && pf.getBoundingClientRect(), gone = r.bottom < H - 60;
+    root.classList.toggle('dock', gone);                 // page colour behind the phone button once the film has gone
     const formIn = !!f && f.top < H + 480 && f.bottom > 80;           // gone (fade included) before the form's first field reaches it
     root.classList.toggle('quiet', prim.some(e => { const q = e.getBoundingClientRect(); return q.width > 0 && q.bottom > 0 && q.top < H; }));   // another primary button is on screen
-    const firstIn = root.classList.contains('film') ? root.classList.contains('s1') : !!b && b.bottom > 0 && b.top < H;
-    root.classList.toggle('cta-on', !firstIn && !formIn);
+    root.classList.toggle('cta-on', gone && !formIn);                 // not over the film: first shown once the form has passed
   };
   addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set(); window.__bar = set;
   // Get a price lands on the form; with a keyboard and mouse the idea box is ready to type in
@@ -82,7 +82,7 @@
     lite = !!(navigator.connection && navigator.connection.saveData); if (lite) queue = queue.filter(i => i % 3 === 0);
   }
   function quit() {   // frames missing: back to the stacked pictures
-    if (dead) return; dead = true; gen++; stop(); root.classList.remove('film', 'live', 's1'); if (cap) cap.removeAttribute('style'); boxes.forEach(b => b.removeAttribute('style')); if (window.__bar) window.__bar();
+    if (dead) return; dead = true; gen++; stop(); root.classList.remove('film', 'live'); if (cap) cap.removeAttribute('style'); boxes.forEach(b => b.removeAttribute('style')); if (window.__bar) window.__bar();
   }
   // Frames arrive for where the camera is: a coarse set for the whole trip (one in 12), and every frame from a little behind
   // the camera to one travel ahead. A visitor who stops at screen 2 never downloads screens 4 to 6.
@@ -133,8 +133,8 @@
   function text() {
     let k = on; if (on < 0 || Math.abs(target - on) > .53) k = clamp(Math.round(target), 0, boxes.length - 1);   // from the scroll itself, not the eased camera: the words lead the picture
     if (k !== on) {
-      on = k; boxes.forEach((b, i) => b.classList.toggle('on', i === k)); root.classList.toggle('s1', k === 0);
-      cv.setAttribute('aria-label', scr[k].dataset.alt); if (window.__bar) window.__bar();
+      on = k; boxes.forEach((b, i) => b.classList.toggle('on', i === k));
+      cv.setAttribute('aria-label', scr[k].dataset.alt);
     }
     // the last screen's words leave only when the seam's ink is about to reach them; the caption leaves as the seam rises under it
     const top = (seamY - scrollY) / innerHeight, sf = clamp((top - .38) / .27, 0, 1), cf = clamp((top - .82) / .16, 0, 1);

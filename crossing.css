@@ -64,8 +64,9 @@ html:not(.film) .seam{background:linear-gradient(rgb(11 10 27/0),var(--bg) 50%)}
 html:not(.film) .trip>.cap{bottom:calc(30svh + 12px)}   /* stills: the caption sits above the seam band, never ghosted under its ink */
 /* stills: each picture's lower edge fades into the fog, so two stacked pictures meet without a hard line */
 html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:12%;background:linear-gradient(rgb(230 234 238/0),var(--fog));pointer-events:none}
-/* Get a price stays on screen: in the header on desktop, at the bottom of the screen on phone. It is away only while
-   screen 1's own button or the form itself is in view (html.cta-on, js/crossing.js). Ink over the film, Lumen over ink. */
+/* Get a price stays on screen: in the header on desktop, at the bottom of the screen on phone. It is away during the film
+   (screen 1 has its own button) and while the form itself is in view; it comes in once the form has scrolled away
+   (html.cta-on, js/crossing.js). */
 .getp{display:none}
 @media(min-width:861px){
   .hd nav a.cta{padding:0;min-width:0;max-width:0;margin-left:-20px;overflow:hidden;white-space:nowrap;border-radius:8px;font-weight:500;background:var(--accent);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .25s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
