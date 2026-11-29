@@ -2,8 +2,14 @@
    shows the camera frames rendered from our Blender world. Each frame carries depth in its alpha, so the mist and sky can
    drift by themselves (10 s seamless loop) in front of far things only. Without WebGL, with reduced motion, or when the
    frames fail, the stacked still pictures in the HTML are the page. */
+// one header on /: light (.lt) over the film, C's dark style once the seam's darker part (from 30% down) reaches it. Runs with reduced motion too.
 (() => {
-  const root = document.documentElement, trip = document.querySelector('.trip');
+  const hd = document.querySelector('.top.hd'), seam = document.querySelector('.seam'); if (!hd || !seam) return;
+  const set = () => { const r = seam.getBoundingClientRect(); hd.classList.toggle('lt', r.top + r.height * .3 > hd.offsetHeight); };
+  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+})();
+(() => {
+  const root = document.documentElement, trip = document.querySelector('.trip'), seam = document.querySelector('.seam'), cap = trip && trip.querySelector('.cap');
   if (!trip || matchMedia('(prefers-reduced-motion: reduce)').matches || !window.createImageBitmap) return;
   const cv = trip.querySelector('canvas.gl'), gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   if (!gl) return;
@@ -50,7 +56,7 @@
     if (navigator.connection && navigator.connection.saveData) queue = queue.filter(i => i % 3 === 0);
   }
   function quit() {   // frames missing: back to the stacked pictures
-    if (dead) return; dead = true; gen++; root.classList.remove('film', 'live'); scr.forEach(s => s.querySelectorAll('[style]').forEach(e => e.removeAttribute('style')));
+    if (dead) return; dead = true; gen++; root.classList.remove('film', 'live'); if (cap) cap.removeAttribute('style'); scr.forEach(s => s.querySelectorAll('[style]').forEach(e => e.removeAttribute('style')));
   }
   function pump() {
     while (busy < 4 && queue.length && (awake || started < 4)) {   // first view: four frames until the visitor moves
@@ -72,7 +78,7 @@
   function up(k, i) { if (has[k] === i) return; const b = bmp.get(i); gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, tex[k]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); has[k] = i; fw = b.width; fh = b.height; }
 
   // ---- scroll -> camera: each screen rests a little, then the camera travels to the next
-  let SH = 1, target = 0, t = 0, cur = 0, last = 0, raf = 0, frames = 0, fpsT = 0, fps = 0;
+  let SH = 1, target = 0, t = 0, cur = 0, last = 0, raf = 0, frames = 0, fpsT = 0, fps = 0, clk = 0;
   function measure() { pick(); SH = scr[0].offsetHeight; size(); }
   function size() { const r = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(innerWidth * r); cv.height = Math.round(cv.clientHeight * r); gl.viewport(0, 0, cv.width, cv.height); }
   const read = () => { target = clamp((scrollY - trip.offsetTop) / SH, 0, REST.length - 1); };
@@ -93,9 +99,12 @@
   // words stay in their zone (fixed, where every rest frame is clear) and show only while the camera rests on their screen:
   // they fade out before the camera moves and fill in line by line when it arrives (master flags 11-27: words over the scene mid-scroll)
   const arr = heads.map(() => 0);
+  // screen 6 words and the caption fade out while the seam's clear top rises into the lower third, before any dark reaches them
+  let sf = 1;
   function text(now) {
+    sf = seam ? 1 - ease((innerHeight - seam.getBoundingClientRect().top) / (.3 * innerHeight)) : 1; if (cap) cap.style.opacity = sf.toFixed(3);
     heads.forEach((h, k) => {
-      const box = h.parentElement, o = clamp(1 - (Math.abs(t - k) - .04) / .14, 0, 1);
+      const box = h.parentElement, o = clamp(1 - (Math.abs(t - k) - .04) / .14, 0, 1) * (k === heads.length - 1 ? sf : 1);
       if (o > .5 && !arr[k]) arr[k] = now; if (o === 0) arr[k] = 0;
       box.style.opacity = o.toFixed(3); box.style.visibility = o ? 'visible' : 'hidden';
       const s = arr[k] ? (now - arr[k]) / 1000 : 0;
@@ -107,6 +116,8 @@
   function tick(now) {
     raf = 0; if (dead) return; const T = window.__tclock != null ? window.__tclock : now;   // __tclock: recordings set the loop clock by hand
     const dt = clamp((now - last) / 1000 || .016, 0, .1); last = now; read();
+    if (!root.classList.contains('alive-paused')) clk += dt * 1000;   // Pause motion (header) stops the mist and sky; scroll still moves the camera
+    const P = window.__tclock != null ? T : clk;
     t += (target - t) * (1 - Math.exp(-dt / .45)); if (Math.abs(target - t) < .0005) t = target;
     cur = frameAt(t); let a = Math.floor(cur), w = cur - a;
     for (let k = -1; k < 6; k++) want(a + (target >= t ? k : -k)); want(a + 1);
@@ -116,7 +127,7 @@
       up(0, a); up(1, b);
       const ca = cv.width / cv.height, fa = fw / fh, sx = ca > fa ? 1 : ca / fa, sy = ca > fa ? fa / ca : 1;   // cover fit
       gl.uniform2f(U.sc, sx, sy); gl.uniform2f(U.of, (1 - sx) / 2, (1 - sy) / 2); gl.uniform2f(U.asp, fa, 1);
-      gl.uniform1f(U.w, w); gl.uniform1f(U.ph, ((T / 1000) % LOOP) / LOOP); gl.uniform1f(U.amt, view === 'm' ? .11 : .14); gl.uniform1f(U.sky, .1);
+      gl.uniform1f(U.w, w); gl.uniform1f(U.ph, ((P / 1000) % LOOP) / LOOP); gl.uniform1f(U.amt, view === 'm' ? .11 : .14); gl.uniform1f(U.sky, .1);
       gl.uniform1f(U.veil, CUT < 0 ? 0 : .94 * (1 - ease(Math.abs(cur - CUT + .5) / (cur < CUT - .5 ? VIN : VOUT))));   // screen 6 is another place: the camera passes through mist there
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!root.classList.contains('live')) root.classList.add('live');
       const k = clamp(Math.round(t), 0, scr.length - 1); if (cv.getAttribute('aria-label') !== scr[k].dataset.alt) cv.setAttribute('aria-label', scr[k].dataset.alt);

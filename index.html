@@ -20,6 +20,7 @@
 <meta name="twitter:image" content="https://dextroverse.io/media/journey/crossing/still/1-1440.jpg">
 <link rel="preload" href="/fonts/jura-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jura-medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.classList.add("nf")},true)</script>
 <link rel="stylesheet" href="/c.css">
 <link rel="stylesheet" href="/crossing.css">
 <script type="application/ld+json">
@@ -38,9 +39,17 @@
 </script>
 </head>
 <body data-alive="ring"><a class="skip" href="#main">Skip to content</a>
-<header class="hd">
-  <a class="lg" href="/"><img class="m" src="/brand/mark.png" alt=""><img class="w" src="/brand/wordmark-white.png" alt="Dextroverse"></a>
-  <nav><a class="s0" href="/shop/">Shop</a><a href="#casual">Describe your idea</a></nav>
+<!-- One header on /: light over the film (class lt), C's dark style from the seam on (js/crossing.js). -->
+<header class="top hd lt" id="top">
+  <a class="brand" href="/" aria-label="Dextroverse home"><img src="/brand/mark.png" alt="" width="32" height="27"><img class="w" src="/brand/wordmark-white.png" alt="" width="115" height="13"></a>
+  <a class="shp" href="/shop/">Shop</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main" data-open="false">
+    <a href="#casual">Describe your idea</a>
+    <a href="#eng">Engineering</a>
+    <a class="s0" href="/shop/" data-nav="shop">Shop</a>
+    <button class="pausebtn" type="button" data-alive-pause aria-pressed="false"><span class="pl">Pause motion</span></button>
+  </nav>
 </header>
 <main id="main">
 <!-- One Blender world, one camera: scroll moves the camera (frames in /media/journey/crossing/<d|m>/), mist and sky drift by themselves.
@@ -73,17 +82,8 @@
   </section>
   <span class="cap">Illustration.</span>
 </div>
+<div class="seam" aria-hidden="true"></div>
 <div class="cpart">
-<header class="top" id="top">
-  <a class="brand" href="/" aria-label="Dextroverse home"><img src="/brand/mark.png" alt="" width="32" height="27"><img src="/brand/wordmark-white.png" alt="Dextroverse" width="115" height="13"></a>
-  <button class="pausebtn" type="button" data-alive-pause aria-pressed="false" aria-label="Pause motion"><span class="pl">Pause motion</span></button>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main" data-open="false">
-    <a href="/#casual">Quick start</a>
-    <a href="/#eng">Engineering</a>
-    <a href="https://app.dextroverse.io/shop" data-nav="shop">Shop</a>
-  </nav>
-</header>
 <section class="hero" id="casual" data-alive="backdrop" aria-labelledby="h1">
  <div class="lat" data-lat="membrane"><img class="alive-bleed" srcset="/media/lat/membrane-640.webp 640w, /media/lat/membrane-1280.webp 1280w" sizes="100vw" src="/media/lat/membrane-1280.webp" alt="" width="1280" height="720" loading="lazy"><video class="alive-bleed" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
  <div class="alive-clearzone" aria-hidden="true"></div>
@@ -187,7 +187,7 @@
  <div class="wrap"><div class="find">
   <div><h2 id="ready-h">Or pick something ready</h2>
   <p class="lead" data-alive-calm="60" style="max-width:30em">Browse the shop: pick a size and see the price before you order. Also in the shop: custom clickers.</p></div>
-  <div class="row" data-alive-calm="60"><a class="btn" href="https://app.dextroverse.io/shop">Browse the shop</a><a class="btn ghost" href="/clickers/">Custom clickers</a></div>
+  <div class="row" data-alive-calm="60"><a class="btn" href="/shop/">Browse the shop</a><a class="btn ghost" href="/clickers/">Custom clickers</a></div>
  </div></div>
 </section>
 
@@ -521,7 +521,7 @@ window.__diagram={get F(){return F},get running(){return running},get t(){return
   <div class="lat" data-still aria-hidden="true"><img src="/media/lat/gyroid-s2.webp" alt="" width="1280" height="720" loading="lazy"></div>
   <div class="foot-grid">
     <div><a class="brand" href="/" aria-label="Dextroverse home"><img src="/brand/mark.png" alt="" width="32" height="27"><img src="/brand/wordmark-white.png" alt="Dextroverse" width="115" height="13"></a></div>
-    <nav aria-label="Footer"><h2>Order</h2><a href="https://app.dextroverse.io/shop">Browse the shop</a><a href="https://app.dextroverse.io/try">Describe what you need</a><a href="/#how">Where to start</a></nav>
+    <nav aria-label="Footer"><h2>Order</h2><a href="/shop/">Browse the shop</a><a href="https://app.dextroverse.io/try">Describe what you need</a><a href="/#how">Where to start</a></nav>
     <nav aria-label="Contact"><h2>Talk to us</h2><a href="mailto:hello@dextroverse.io">hello@dextroverse.io</a><a href="https://wa.me/971504556912?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20a%20part.">WhatsApp</a><a href="https://instagram.com/dextroverse3d">Instagram</a></nav>
   </div>
   <p class="legal">&copy; Dextroverse &middot; <a href="/privacy/">Privacy</a></p>
