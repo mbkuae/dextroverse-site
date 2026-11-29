@@ -2,8 +2,9 @@
 @font-face{font-family:Jura;src:url(/fonts/jura-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--ink:#0b0a1b;--ink-85:rgb(11 10 27/.85);--mist:#e6eaee}
 *{box-sizing:border-box}
-html{background:var(--mist)}
-body{margin:0;background:var(--mist);color:var(--ink);font:500 15px/1.5 Jura,ui-sans-serif,system-ui,sans-serif;font-synthesis:none}
+/* home page: this sheet loads after /c.css and is scoped to the Crossing header (.hd) and the trip; the sections below keep direction C */
+.trip,.hd{color:var(--ink);font:500 15px/1.5 Jura,ui-sans-serif,system-ui,sans-serif}
+.trip{background:var(--mist)}
 .hd{position:fixed;z-index:5;left:2.8vw;right:2.8vw;top:1.6vw;height:40px;display:flex;justify-content:space-between;align-items:center;transition:opacity .4s}
 .lg{display:flex;align-items:center;gap:8px}.lg .m{height:27px;width:auto}.lg .w{height:13px;width:auto;filter:brightness(0);opacity:.92}
 .hd nav{display:flex;gap:28px}.hd a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
@@ -13,12 +14,12 @@ body{margin:0;background:var(--mist);color:var(--ink);font:500 15px/1.5 Jura,ui-
 .pb{display:none}.still{overflow:hidden}.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;color:transparent}
 .t{position:absolute;z-index:2;left:7.5%;top:13%;right:24%}
 .t::before{content:"";position:absolute;z-index:-1;inset:-44px -100px;background:radial-gradient(closest-side,rgb(255 255 255/.35),transparent)}
-h1,h2{font:300 clamp(34px,3.9cqw,64px)/1.1 Jura,sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
+.trip h1,.trip h2{font:300 clamp(34px,3.9cqw,64px)/1.1 Jura,sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
 .t p{font:500 20px/1.5 Jura,sans-serif;margin:13px 0 0;text-wrap:balance;color:var(--ink-85)}
 .cap{position:absolute;z-index:2;right:1.5vw;bottom:1vw;font:500 12px/1 Jura,sans-serif;color:var(--ink-85);padding:4px 7px;border-radius:4px;background:rgb(255 255 255/.62)}
 @media (max-aspect-ratio:4/5){
   .scr{aspect-ratio:390/844}.hd{left:16px;right:16px;top:14px}.hd .s0{display:none}.hd a{font-size:13px}.lg .m{height:25px}.lg .w{height:11px}
-  .t{left:26px;right:26px;top:96px}.t::before{inset:-31px -39px}h1,h2{line-height:1.2}.t p{font-size:17px;margin-top:14px}.cap{right:16px;bottom:12px}.pb{display:inline}
+  .t{left:26px;right:26px;top:96px}.t::before{inset:-31px -39px}.trip h1,.trip h2{line-height:1.2}.t p{font-size:17px;margin-top:14px}.cap{right:16px;bottom:12px}.pb{display:inline}
 }
 /* film: a fixed canvas under the page; each screen is one window of scroll plus travel, words ride with the page */
 .film .gl{position:fixed;inset:0;width:100vw;height:100lvh;display:block;z-index:0}
@@ -29,7 +30,10 @@ h1,h2{font:300 clamp(34px,3.9cqw,64px)/1.1 Jura,sans-serif;letter-spacing:.01em;
 .film .scr .still{display:none}
 .film .scr:first-of-type .still{display:block;position:fixed;inset:0;z-index:0;transition:opacity .5s}
 .film.live .scr:first-of-type .still{opacity:0;pointer-events:none}
-.film .cap{position:fixed}
-.film h1 .ln,.film h2 .ln{display:block;color:rgb(11 10 27/var(--f,1))}
+.film .trip .cap{position:fixed}
+.film .trip h1 .ln,.film .trip h2 .ln{display:block;color:rgb(11 10 27/var(--f,1))}
 .film .t p{opacity:var(--pf,1);transform:translateY(calc((1 - var(--pf,1)) * 14px))}
-.film h1,.film h2{font-size:clamp(34px,3.9vw,64px)}
+.film .trip h1,.film .trip h2{font-size:clamp(34px,3.9vw,64px)}
+/* direction C below the trip: opaque and above the fixed canvas, words and header; C brings its own header */
+.cpart,.foot{position:relative;z-index:6;background:var(--bg)}
+.hd:focus-within{z-index:7}

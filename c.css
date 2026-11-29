@@ -194,7 +194,7 @@ em{font-style:normal}
 .hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 46% 62% at 68% 52%,rgba(11,10,27,.86),rgba(11,10,27,.72) 55%,rgba(11,10,27,0) 100%),linear-gradient(90deg,rgba(11,10,27,.78),rgba(11,10,27,.45) 45%,rgba(11,10,27,.2))}
 .hero .alive-clearzone{--cx:70%;--cy:52%;--rx:30%;--ry:46%;z-index:2}
 .hero>.wrap{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,96px);line-height:1}
+.hero h1,.hero h2{font-size:clamp(40px,6.4vw,96px);line-height:1}
 .hero .lead{font-size:20px;margin-top:20px;max-width:26em}
 .ask{display:grid;gap:10px;margin-top:30px;max-width:560px}
 .ask label{font-size:15px;color:var(--dim)}
@@ -212,7 +212,7 @@ em{font-style:normal}
 .stagecard figcaption{padding:0 16px 14px;font-size:13px;color:var(--dim)}
 .hero .stagecard{box-shadow:0 30px 80px rgba(0,0,0,.6)}
 @media(max-width:860px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:100px;min-height:0;display:block}.hero::after{background:rgba(11,10,27,.68)}.hero .alive-clearzone{--cx:50%;--cy:78%;--rx:55%;--ry:24%}}
-@media(max-width:520px){.ask .row .btn{width:100%}.hero h1{font-size:40px}.hero .lead{font-size:17px}}
+@media(max-width:520px){.ask .row .btn{width:100%}.hero h1,.hero h2{font-size:40px}.hero .lead{font-size:17px}}
 /* sections */
 .sec{padding:clamp(64px,10vw,140px) 0;position:relative;overflow:hidden}
 .sec>.wrap{position:relative;z-index:3}
