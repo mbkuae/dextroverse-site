@@ -31,7 +31,10 @@ html:not(.film) .hd.lt{background:var(--fog);border-color:rgb(11 10 27/.08)}   /
 .t p{font:500 20px/1.5 Jura,sans-serif;margin:13px 0 0;text-wrap:balance;color:var(--ink);max-width:34em}
 /* screen 1: what we do, then the two ways on: get a price, or let the story play */
 .t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.t .btn{background:var(--ink);color:var(--text)}
+/* Over the mist Get a price is frosted glass with ink words, not a black box: it sits in the picture. The heavier edge and
+   words keep it the first of the two buttons. Ink on this glass is 14:1 or better. */
+.t .btn:not(.ghost){background:rgb(255 255 255/.74);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
+.t .btn:not(.ghost):hover{background:rgb(255 255 255/.94);filter:none}
 .t .btn.ghost{background:rgb(255 255 255/.55);color:var(--ink);border:1px solid var(--ink)}
 .t .btn.ghost:hover{background:rgb(255 255 255/.8);color:var(--ink);border-color:var(--ink)}
 .t [data-play]::before{content:"\25B8"}
@@ -72,7 +75,7 @@ html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-in
   .hd nav a.cta{padding:0;min-width:0;max-width:0;margin-left:-20px;overflow:hidden;white-space:nowrap;border-radius:8px;font-weight:500;background:var(--accent);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .25s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
   .cta-on .hd nav a.cta{opacity:1;visibility:visible;max-width:160px;padding:0 18px;margin-left:0;transition:opacity .2s .1s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
   .hd nav a.cta:hover{color:var(--ink);filter:brightness(1.08)}
-  .hd.lt nav a.cta,.hd.lt nav a.cta:hover{background:var(--ink);color:var(--text);text-decoration:none}
+  .hd.lt nav a.cta,.hd.lt nav a.cta:hover{background:rgb(255 255 255/.74);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);text-decoration:none;filter:none}
   /* one primary button per view: beside another Lumen button (html.quiet) Get a price is an outline */
   .quiet .hd:not(.lt) nav a.cta{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
   .quiet .hd:not(.lt) nav a.cta:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);filter:none}
@@ -82,10 +85,10 @@ html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-in
   .getp{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:20px 16px calc(12px + env(safe-area-inset-bottom));display:block;font:inherit;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
   .getp::before{content:"";position:absolute;inset:-12px 0 0;background:linear-gradient(rgb(11 10 27/0),var(--bg) 16px);opacity:0;transition:opacity .3s}
   .dock .getp::before{opacity:1}
-  .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:var(--ink);color:var(--text);transition:background-color .3s,color .3s,box-shadow .3s}
+  .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:rgb(255 255 255/.86);color:var(--ink);transition:background-color .3s,color .3s,box-shadow .3s}
   .cta-on .getp{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
-  .getp span{box-shadow:inset 0 0 0 1px transparent}
-  .dusk .getp span{background:var(--accent);color:var(--ink)}
+  .getp span{box-shadow:inset 0 0 0 1.5px var(--ink)}   /* over the film: glass, as on screen 1 */
+  .dusk .getp span{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px transparent}
   .quiet.dock .getp span{background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
   .getp:focus-visible{outline:none}
   .getp:focus-visible span{outline:2px solid currentColor;outline-offset:-5px}
