@@ -12,7 +12,7 @@
 .hd.lt .w{filter:brightness(0);opacity:.92}
 .hd.lt nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .hd.lt .menu-btn{color:var(--ink);background:rgb(255 255 255/.55);border-color:var(--ink)}
-.hd.lt .pausebtn{color:var(--ink);background:rgb(255 255 255/.55);border-color:rgb(11 10 27/.5)}.hd.lt .pausebtn::before{color:var(--ink)}
+.hd.lt .pausebtn{color:var(--ink);background:rgb(255 255 255/.55);border-color:var(--ink)}.hd.lt .pausebtn::before{color:var(--ink)}
 .hd a:focus-visible,.hd button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .t a:focus-visible,.t button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 html:not(.film) .hd.lt{background:var(--fog);border-color:rgb(11 10 27/.08)}   /* stills (reduced motion, no WebGL): a mist bar keeps the links readable over rock */
@@ -68,23 +68,28 @@ html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-in
    screen 1's own button or the form itself is in view (html.cta-on, js/crossing.js). Ink over the film, Lumen over ink. */
 .getp{display:none}
 @media(min-width:861px){
-  .hd nav a.cta{padding:0 18px;border-radius:8px;font-weight:500;background:var(--accent);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s,background-color .3s,color .3s}
-  .cta-on .hd nav a.cta{opacity:1;visibility:visible;transition:opacity .2s,background-color .3s,color .3s}
+  .hd nav a.cta{padding:0;min-width:0;max-width:0;margin-left:-20px;overflow:hidden;white-space:nowrap;border-radius:8px;font-weight:500;background:var(--accent);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .25s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
+  .cta-on .hd nav a.cta{opacity:1;visibility:visible;max-width:160px;padding:0 18px;margin-left:0;transition:opacity .2s .1s,max-width .25s,padding .25s,margin .25s,background-color .3s,color .3s,box-shadow .3s}
   .hd nav a.cta:hover{color:var(--ink);filter:brightness(1.08)}
   .hd.lt nav a.cta,.hd.lt nav a.cta:hover{background:var(--ink);color:var(--text);text-decoration:none}
+  /* one primary button per view: beside another Lumen button (html.quiet) Get a price is an outline */
+  .quiet .hd:not(.lt) nav a.cta{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
+  .quiet .hd:not(.lt) nav a.cta:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);filter:none}
 }
 @media(max-width:860px){
   /* phone: a docked bar. Over the film it is only the button; from the dark part on (.dock) a strip of page colour sits behind it, so text never shows through around it */
   .getp{position:fixed;z-index:30;left:0;right:0;bottom:0;padding:20px 16px calc(12px + env(safe-area-inset-bottom));display:block;font:inherit;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility 0s .2s}
-  .getp::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(11 10 27/0),var(--bg) 20px);opacity:0;transition:opacity .3s}
+  .getp::before{content:"";position:absolute;inset:-12px 0 0;background:linear-gradient(rgb(11 10 27/0),var(--bg) 16px);opacity:0;transition:opacity .3s}
   .dock .getp::before{opacity:1}
-  .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:var(--ink);color:var(--text);transition:background-color .3s,color .3s}
+  .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:var(--ink);color:var(--text);transition:background-color .3s,color .3s,box-shadow .3s}
   .cta-on .getp{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .getp span{box-shadow:inset 0 0 0 1px transparent}
   .dusk .getp span{background:var(--accent);color:var(--ink)}
+  .quiet.dock .getp span{background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
   .getp:focus-visible{outline:none}
   .getp:focus-visible span{outline:2px solid currentColor;outline-offset:-5px}
   .hd:has(nav[data-open=true])~.getp{display:none}
-  .trip .cap{transition:bottom .2s}.cta-on .trip .cap{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .trip>.cap{transition:bottom .2s}.cta-on .trip>.cap{bottom:calc(72px + env(safe-area-inset-bottom))}
   .foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 /* pinned steps: one step leaves before the next arrives, so two are never drawn over each other (replaces the keyframes in /c.css) */
@@ -94,3 +99,4 @@ html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-in
 .qs .hint a{display:inline-block;padding:12px 0;margin:-12px 0;min-height:0}   /* 41px tap height inside a line of text */
 .build-label{text-transform:none;letter-spacing:0}   /* sentence case, as everywhere */
 .ex b{font-weight:500}   /* weights 300 and 500 only */
+.film .scr>.cap{display:none}html:not(.film) .scr{position:relative}   /* stills: each picture is captioned; the film has the one fixed caption */

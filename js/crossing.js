@@ -7,13 +7,15 @@
 (() => {
   const root = document.documentElement, hd = document.querySelector('.top.hd'), seam = document.querySelector('.seam'); if (!hd || !seam) return;
   const pf = document.getElementById('pf'), b0 = document.querySelector('.trip .t .btn');
+  const prim = [...document.querySelectorAll('.cpart .btn:not(.ghost)')].filter(e => !pf || !pf.contains(e));
   const set = () => {
     const r = seam.getBoundingClientRect(), H = innerHeight;
     hd.classList.toggle('lt', r.top + r.height * .12 > hd.offsetHeight);
     root.classList.toggle('dusk', r.top + r.height * .25 < H - 60);   // the phone button sits over ink from here on
     const f = pf && pf.getBoundingClientRect(), b = b0 && b0.getBoundingClientRect();
     root.classList.toggle('dock', r.bottom < H - 60);                 // page colour behind the phone button once the film has gone
-    const formIn = !!f && f.top < H && f.bottom > 80;                 // gone before the form's first field reaches it
+    const formIn = !!f && f.top < H + 480 && f.bottom > 80;           // gone (fade included) before the form's first field reaches it
+    root.classList.toggle('quiet', prim.some(e => { const q = e.getBoundingClientRect(); return q.width > 0 && q.bottom > 0 && q.top < H; }));   // another primary button is on screen
     const firstIn = root.classList.contains('film') ? root.classList.contains('s1') : !!b && b.bottom > 0 && b.top < H;
     root.classList.toggle('cta-on', !firstIn && !formIn);
   };
