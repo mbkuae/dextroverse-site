@@ -1,5 +1,7 @@
 /* The Crossing, written for dextroverse.io. The page scrolls natively; a fixed WebGL canvas follows with a short lag and
-   shows the camera frames rendered from our Blender world. The cloud sea and the sky move by themselves: a slow flow rolls
+   shows the camera frames rendered from our Blender world. Between two frames it shows a real in-between picture (each frame
+   slid along the motion measured between them, flow.png), so a small scroll step moves the picture by that small step.
+   The cloud sea and the sky move by themselves: a slow flow rolls
    them and two layers of light and shade drift across at different speeds. Play runs the story without scrolling.
    Without WebGL, with reduced motion, or when the frames fail, the stacked still pictures in the HTML are the page. */
 // Header and the "Get a price" button, with reduced motion too: one header (light over the film, dark from the seam on), and
@@ -31,10 +33,10 @@
   const cv = trip.querySelector('canvas.gl'), gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   if (!gl) return;
 
-  // ---- shader: mix of two neighbour frames; cloud and mist (bright, grey pixels) roll in a slow flow and carry drifting light and shade.
+  // ---- shader: an in-between picture from two neighbour frames; cloud and mist (bright, grey pixels) roll in a slow flow and carry drifting light and shade.
   // Rock, people and the line of light stay exactly where the camera frame has them.
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-  const FS = `precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float w,T,veil;uniform vec2 sc,of,asp;
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D A,B,F;uniform float w,T,veil;uniform vec2 sc,of,asp,fi;uniform vec4 ft;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float f3(vec2 p){return (.5*n(p)+.25*n(p*2.03+vec2(1.7,9.2))+.125*n(p*4.12+vec2(5.3,2.8)))/.875;}
@@ -42,14 +44,29 @@
   const vec3 L=vec3(.299,.587,.114);
   // a moved sample counts only where it is cloud too and about as bright as the pixel it replaces: a rock edge never travels into the mist
   float keep(vec3 c,float l0){return smoothstep(.5,1.,soft(c))*(1.-smoothstep(.025,.07,abs(dot(c,L)-l0)));}
+  // the picture at w between frames A and B: A slid forward and B slid back along the motion f between them, then mixed.
+  // Where one of them would come from outside its frame (the camera pans), the other one alone is shown.
+  float in01(vec2 p){vec2 d=min(p,1.-p);return smoothstep(0.,.02,min(d.x,d.y));}
+  vec3 fr(vec2 x,vec2 f){vec2 xa=x-w*f,xb=x+(1.-w)*f;float ib=w*in01(xb),k=(ib+1e-4*w)/((1.-w)*in01(xa)+ib+1e-4);
+    return mix(texture2D(A,xa).rgb,texture2D(B,xb).rgb,k);}
+  // The motion tiles are coarse (one value per ~30 px), and a person or the thread moves differently from the rock behind it. So each
+  // pixel tries its four neighbour tiles' motions one by one: a motion that fits brings the same thing from A and from B, and counts;
+  // one that brings two different things hardly counts. Where A and B still differ, the nearer frame is shown instead of both.
+  vec2 fl(vec2 t){vec3 m=texture2D(F,ft.xy+t*ft.zw).rgb;return (m.rg*255.-128.)/127.*m.b;}
+  vec4 cand(vec2 x,vec2 f,float bw){vec2 xa=x-w*f,xb=x+(1.-w)*f;float ia=in01(xa),ib=in01(xb),k=(w*ib+1e-4*w)/((1.-w)*ia+w*ib+1e-4);
+    vec3 a=texture2D(A,xa).rgb,b=texture2D(B,xb).rgb,e=abs(a-b);float d=max(e.r,max(e.g,e.b))*ia*ib*step(1e-6,fi.x);
+    k=mix(k,smoothstep(.4,.6,w),smoothstep(.06,.2,d));float wt=(bw+.001)*exp(-100.*d*d)+1e-6;return vec4(mix(a,b,k)*wt,wt);}
   void main(){vec2 u=of+v*sc,q=vec2(u.x*asp.x,u.y);
-    vec3 c0=mix(texture2D(A,u).rgb,texture2D(B,u).rgb,w);float m0=soft(c0),l0=dot(c0,L);
+    vec2 TS=fi.x>0.?.5/fi:vec2(1.),tp=clamp(u*TS-.5,vec2(0.),TS-1.),i0=floor(tp),gg=tp-i0,i1=min(i0+1.,TS-1.);
+    vec2 f00=fl((i0+.5)/TS),f10=fl((vec2(i1.x,i0.y)+.5)/TS),f01=fl((vec2(i0.x,i1.y)+.5)/TS),f11=fl((i1+.5)/TS),f=mix(mix(f00,f10,gg.x),mix(f01,f11,gg.x),gg.y);
+    vec4 s4=cand(u,f00,(1.-gg.x)*(1.-gg.y))+cand(u,f10,gg.x*(1.-gg.y))+cand(u,f01,(1.-gg.x)*gg.y)+cand(u,f11,gg.x*gg.y);
+    vec3 c0=s4.rgb/s4.a;float m0=soft(c0),l0=dot(c0,L);
     // drift: the cloud itself travels sideways, the near sea (low in the frame) faster than the far sky, in bands of different speed.
     // Two copies half a cycle apart are cross-faded, so the travel never has to jump back.
     vec2 dr=vec2(-.11,.012)*(.45+.9*f3(q*vec2(.8,2.2)+3.))*mix(.55,1.5,u.y)*m0;
     float p1=fract(T/14.),p2=fract(T/14.+.5),w1=1.-abs(2.*p1-1.);
     vec2 ua=u+dr*(p1-.5),ub=u+dr*(p2-.5);
-    vec3 a=mix(texture2D(A,ua).rgb,texture2D(B,ua).rgb,w),b=mix(texture2D(A,ub).rgb,texture2D(B,ub).rgb,w);
+    vec3 a=fr(ua,f),b=fr(ub,f);
     float k1=w1*keep(a,l0),k2=(1.-w1)*keep(b,l0);
     vec3 c=c0*(1.-k1-k2)+a*k1+b*k2;float m=m0;
     float d=.62*f3(q*vec2(.9,2.4)+vec2(-T*.016,T*.002))+.38*f3(q*vec2(2.1,5.2)+vec2(-T*.034,7.+T*.004))-.5;
@@ -62,11 +79,24 @@
   const pg = gl.createProgram(); gl.attachShader(pg, vs); gl.attachShader(pg, fs); gl.linkProgram(pg); if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return;
   gl.useProgram(pg); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const pa = gl.getAttribLocation(pg, 'p'); gl.enableVertexAttribArray(pa); gl.vertexAttribPointer(pa, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['A', 'B', 'w', 'T', 'veil', 'sc', 'of', 'asp'].forEach(k => U[k] = gl.getUniformLocation(pg, k)); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
+  const U = {}; ['A', 'B', 'F', 'w', 'T', 'veil', 'sc', 'of', 'asp', 'fi', 'ft'].forEach(k => U[k] = gl.getUniformLocation(pg, k)); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.F, 3);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   const mk = () => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t);
     [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); return t; };
-  root.classList.add('film');
+  // the motion between neighbour frames: one small tile per pair in one picture (flow.png). Until it has arrived, or if it
+  // never does, the tile is "no motion": the two frames are simply mixed and the picture settles on whole frames, as before.
+  const FT = { d: [16, 18], m: [24, 12] }, ftex = mk(); let flowOn = false;
+  const noFlow = () => { flowOn = false; gl.uniform2f(U.fi, 0, 0); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, ftex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 0, 255])); };
+  function flow() {
+    if (flowOn || lite || dead) return; const g = gen, [c, r] = FT[view];
+    // img.decode(): the picture is decoded off the page's own thread, so its arrival never holds up a frame
+    const im = new Image(); im.src = `/media/journey/crossing/${view}/flow.png?v=2`; im.decode().then(() => {
+      if (g !== gen || dead) return;
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, ftex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      gl.uniform2f(U.fi, .5 * c / im.naturalWidth, .5 * r / im.naturalHeight); flowOn = true; kick();
+    }).catch(() => {});
+  }
+  noFlow(); root.classList.add('film');
 
   const scr = [...trip.querySelectorAll('.scr')], REST = trip.dataset.rest.split(',').map(Number), CUT = +(trip.dataset.cut || -1);
   const VIN = 28, VOUT = 40;   // veil reach in source frames each side of the cut (rests at 216 and 288 stay clear)
@@ -80,6 +110,7 @@
     blobs = new Array(N); tx.forEach(t => pool.push(t)); tx.clear(); ready.forEach(r => r.b.close()); ready = []; pend.clear(); const seen = new Set(); queue = [];
     for (const st of [12, 6, 3, 1]) for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); queue.push(i); }   // coarse first: a frame every 12, then fill in
     lite = !!(navigator.connection && navigator.connection.saveData); if (lite) queue = queue.filter(i => i % 3 === 0);
+    noFlow(); if (awake) flow();
   }
   function quit() {   // frames missing: back to the stacked pictures
     if (dead) return; dead = true; gen++; stop(); root.classList.remove('film', 'live'); if (cap) cap.removeAttribute('style'); boxes.forEach(b => b.removeAttribute('style')); if (window.__bar) window.__bar();
@@ -176,8 +207,9 @@
     const P = window.__tclock != null ? window.__tclock : clk;       // __tclock: recordings set the cloud clock by hand
     t += (target - t) * (1 - Math.exp(-dt / .24)); if (Math.abs(target - t) < .0005) t = target;
     cur = frameAt(t); if (Math.abs(cur - pumpAt) > 6) pump();
-    // moving: neighbour frames are mixed. Slow or still: the picture settles on one whole frame, so nothing shows double
-    const sp = Math.abs(cur - pcur) / dt, s = clamp(1 - (sp - 2) / 6, 0, 1), goal = cur + (Math.round(cur) - cur) * s; pcur = cur;
+    // the picture follows the camera exactly: every position has its in-between picture. Without the motion tiles neighbour
+    // frames can only be mixed, so there, slow or still, the picture settles on one whole frame and nothing shows double
+    const sp = Math.abs(cur - pcur) / dt, s = flowOn ? 0 : clamp(1 - (sp - 2) / 6, 0, 1), goal = cur + (Math.round(cur) - cur) * s; pcur = cur;
     disp += (goal - disp) * (1 - Math.exp(-dt / .09)); if (Math.abs(goal - disp) < .002) disp = goal;
     let a = clamp(Math.floor(disp), 0, N - 1), w = disp - a;
     for (let k = -1; k < 7; k++) want(a + (target >= t ? k : -k)); want(a + 1);
@@ -188,7 +220,7 @@
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx.get(a)); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx.get(b));
       const ca = cv.width / cv.height, fa = fw / fh, sx = ca > fa ? 1 : ca / fa, sy = ca > fa ? fa / ca : 1;   // cover fit
       gl.uniform2f(U.sc, sx, sy); gl.uniform2f(U.of, (1 - sx) / 2, (1 - sy) / 2); gl.uniform2f(U.asp, fa, 1);
-      gl.uniform1f(U.w, w); gl.uniform1f(U.T, P / 1000);
+      gl.uniform1f(U.w, w); gl.uniform1f(U.T, P / 1000); const [fc, fr] = FT[view]; gl.uniform4f(U.ft, (a % fc) / fc, Math.floor(a / fc) / fr, 1 / fc, 1 / fr);
       gl.uniform1f(U.veil, CUT < 0 ? 0 : .94 * (1 - ease(Math.abs(disp - CUT + .5) / (disp < CUT - .5 ? VIN : VOUT))));   // screen 6 is another place: the camera passes through mist there
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!root.classList.contains('live')) root.classList.add('live');
     }
@@ -197,7 +229,7 @@
     if ((auto || scrollY < trip.offsetTop + trip.offsetHeight) && !document.hidden) raf = requestAnimationFrame(tick);
   }
   const kick = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  const wake = () => { if (!awake) { awake = true; pump(); } };
+  const wake = () => { if (!awake) { awake = true; pump(); flow(); } };
   addEventListener('scroll', () => { if (scrollY > 4) wake(); kick(); }, { passive: true });
   ['keydown', 'pointerdown', 'touchstart', 'wheel'].forEach(e => addEventListener(e, wake, { passive: true }));
   ['keydown', 'mousedown', 'touchstart', 'wheel'].forEach(e => addEventListener(e, ev => {
@@ -215,5 +247,5 @@
 
   measure(); read(); t = target; cur = pcur = disp = frameAt(t); text(); pump(); kick();
   window.__trip = { get t() { return t; }, get have() { return blobs.filter(Boolean).length; }, get N() { return N; }, get fps() { return fps; }, get frame() { return disp; }, get view() { return view; },
-    get auto() { return !!auto; }, get gpu() { return tx.size; }, play, stop };
+    get auto() { return !!auto; }, get gpu() { return tx.size; }, get flow() { return flowOn; }, play, stop };
 })();
