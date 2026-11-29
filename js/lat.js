@@ -3,7 +3,7 @@
 var rm=matchMedia('(prefers-reduced-motion:reduce)'),els=[].slice.call(document.querySelectorAll('.lat[data-lat]')),
  still=/[?&]still/.test(location.search),sd=!!(navigator.connection&&navigator.connection.saveData),paused=document.documentElement.classList.contains('alive-paused');
 var ratios=new Map(),pb=document.querySelector('[data-alive-pause]');
-if(pb){var pl=pb.querySelector('.pl');var lab=function(){var t=pb.getAttribute('aria-pressed')==='true'?'Play motion':'Pause motion';if(pl)pl.textContent=t;pb.setAttribute('aria-label',t)};lab();new MutationObserver(lab).observe(pb,{attributes:true,attributeFilter:['aria-pressed']})}
+if(pb){var pl=pb.querySelector('.pl');var lab=function(){var w=pb.getAttribute('aria-pressed')==='true'?'Play':'Pause';if(pl)pl.innerHTML=w+'<span class="pm"> motion</span>';pb.setAttribute('aria-label',w+' motion')};lab();new MutationObserver(lab).observe(pb,{attributes:true,attributeFilter:['aria-pressed']})}
 if(sd||still)document.documentElement.classList.add('lat-off');
 if(!els.length||still||sd)return;
 function prep(el){var v=el.querySelector('video');if(v.dataset.ready)return v;v.dataset.ready='1';var b='/media/lat/'+el.dataset.lat+'-';

@@ -8,18 +8,15 @@
 /* one header: C's header (sizes, labels, Menu, 44px targets), fixed; light ink over the film (.lt), C's dark bar from the seam on */
 .top.hd{position:fixed;top:0;z-index:40;padding:14px var(--gut);background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .3s,border-color .3s,color .3s}
 .hd a{white-space:nowrap}.hd .w{filter:none;transition:filter .3s}
-.hd .shp{display:none;text-decoration:none;padding:12px 8px;min-height:44px;min-width:44px;align-items:center;justify-content:center;margin-left:auto}
 .hd.lt{color:var(--ink);background:transparent;border-color:transparent}
 .hd.lt .w{filter:brightness(0);opacity:.92}
-.hd.lt nav a:hover,.hd.lt .shp:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hd.lt nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .hd.lt .menu-btn{color:var(--ink);background:rgb(255 255 255/.55);border-color:var(--ink)}
 .hd.lt .pausebtn{color:var(--ink);background:rgb(255 255 255/.55);border-color:rgb(11 10 27/.5)}.hd.lt .pausebtn::before{color:var(--ink)}
 .hd a:focus-visible,.hd button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .t a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 html:not(.film) .hd.lt{background:var(--mist);border-color:rgb(11 10 27/.08)}   /* stills (reduced motion, no WebGL): a mist bar keeps the links readable over rock */
 @media(max-width:860px){
-  .hd .shp{display:inline-flex}.hd .menu-btn{margin-left:0}.hd nav .s0{display:none}
-  .hd .pausebtn{width:auto;padding:0 16px;margin-top:16px}.hd .pausebtn .pl{position:static}
   .hd.lt nav{background:var(--mist);border-color:rgb(11 10 27/.12)}.hd.lt nav a{border-color:rgb(11 10 27/.12)}
 }
 #casual{scroll-margin-top:0}.cpart [id]:not(#casual){scroll-margin-top:84px}
@@ -55,3 +52,4 @@ html:not(.film) .hd.lt{background:var(--mist);border-color:rgb(11 10 27/.08)}   
 .cpart,.foot{position:relative;z-index:6;background:var(--bg)}
 .cpart .hero .lat{-webkit-mask-image:linear-gradient(transparent,#000 min(30vh,240px),#000 calc(100% - 80px),transparent);mask-image:linear-gradient(transparent,#000 min(30vh,240px),#000 calc(100% - 80px),transparent)}   /* the hero's backdrop rises out of the seam's ink, no edge */
 html:not(.film) .seam{background:linear-gradient(rgb(11 10 27/0),var(--bg) 50%)}   /* stills: the band starts over the last picture and is fully ink where the picture ends */
+html:not(.film) .trip>.cap{bottom:calc(30svh + 12px)}   /* stills: the caption sits above the seam band, never ghosted under its ink */
