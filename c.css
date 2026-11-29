@@ -312,6 +312,7 @@ button.tile[aria-pressed=true]{background:var(--tint)}
 .doors li{background:var(--panel);border:1px solid var(--dim);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .doors p{color:var(--dim);flex:1}
 @media(max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}}
+.doors.solo{grid-template-columns:minmax(0,1fr);max-width:560px;margin-top:32px}
 .fine{font-size:14px;color:var(--dim);margin-top:16px;max-width:40em}
 /* certificate */
 #certificate .lat{opacity:.5}

@@ -45,7 +45,6 @@
   <button class="pausebtn" type="button" data-alive-pause aria-pressed="false" aria-label="Pause motion"><span class="pl">Pause<span class="pm"> motion</span></span></button>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main" data-open="false">
-    <a href="#eng">Engineering</a>
     <a href="/shop/" data-nav="shop">Shop</a>
     <a class="cta" href="#casual" data-price>Get a price</a>
   </nav>
@@ -117,7 +116,9 @@
  <h3 class="sub">What you see next</h3>
  <div class="next"><span class="th"><svg viewBox="0 0 64 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40h44M18 40l8-26h14l-6 26M24 20h14"/></svg></span><div><p>Happy with it? Confirm, see the price and have it printed.</p><span class="again" aria-hidden="true">Try again</span></div></div>
  <p class="hint">Check the size and the look, then confirm. You see the price before you order.</p>
- <p class="hint">Need a part that fits something you already have? Use <a class="link" href="#eng">Engineering</a>. We check every size with you before we make the part.</p>
+ <ul class="doors solo" id="spare">
+  <li><h3>Spare parts to measure</h3><p>Need a part that fits something you already have? Tell us what it fits and how big it must be. We read it back to you, check every size with you, then quote it.</p><a class="btn" href="https://app.dextroverse.io/try">Describe a spare part <span aria-hidden="true">&rarr;</span></a></li>
+ </ul>
 </div></section>
 
 <section class="flow" id="how" aria-labelledby="how-h"><div class="pin">
@@ -135,37 +136,6 @@
  </div>
  </div>
 </div></section>
-
-<section class="sec eng" id="eng" aria-labelledby="e-t">
- <div class="lat" data-lat="cloud"><img src="/media/lat/cloud-1280.webp" alt="" width="1280" height="720" loading="lazy"><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="scrim"></div>
- <div class="wrap" data-alive-calm="60">
- <p class="tagm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v4M11 8v3M15 8v4M19 8v3"/></svg>Engineering</p>
- <h2 id="e-t">Describe a product. We engineer it.</h2>
- <p class="ml">We find the real parts, design the product around them and check every size with you before anything is made.</p>
- <ol class="esteps">
-  <li><span class="n">Step 1</span><h3>We find real parts</h3><p>For each part you need to buy, we search UAE sellers first and list real products with a link when we find one. Each part shows its status: found, with its link, or flagged for you to choose.</p></li>
-  <li><span class="n">Step 2</span><h3>We design around them</h3><p>Your product is built as one multi-part model around the sizes of those parts, then checked for fit, clearance and printer fit.</p></li>
-  <li><span class="n">Step 3</span><h3>You watch it come together</h3><p>Open the exploded view and play the build step by step. The parts list updates as the research runs, with the price of the whole build.</p></li>
- </ol>
- <div class="dog">
-  <div class="figs">
-   <figure class="stagecard"><img src="/img/dh-assembled-900.webp" srcset="/img/dh-assembled-900.webp 900w, /img/dh-assembled-1800.webp 1800w" sizes="(min-width:861px) 30vw, (min-width:521px) 45vw, 90vw" alt="The solar dog house, assembled from 22 parts: printed parts in teal, bought parts in grey, on a dark background" width="1800" height="1350" loading="lazy"><figcaption>Rendered image.</figcaption></figure>
-   <figure class="stagecard"><img src="/img/dh-exploded-900.webp" srcset="/img/dh-exploded-900.webp 900w, /img/dh-exploded-1800.webp 1800w" sizes="(min-width:861px) 30vw, (min-width:521px) 45vw, 90vw" alt="The same 22 parts of the dog house, pulled apart" width="1800" height="1350" loading="lazy"><figcaption>The same 22 parts, exploded.</figcaption></figure>
-  </div>
-  <div>
-   <h3>The solar dog house</h3>
-   <p>Designed from a short brief and refined in live sessions: 22 parts, 11 printed and 11 bought. It has a vaulted shell on a raised floor, a roof panel on a printed bracket, a sealed electronics box, a fan, a light, a feeder tray and an air-conditioner mount. Each printed part is checked against the printer sizes, and parts too big to print in one piece are flagged to split.</p>
-   <h4>From its parts list</h4>
-   <ul class="plist"><li><span>Electronics box</span><em class="pr">Printed</em></li><li><span>Box lid with gasket groove</span><em class="pr">Printed</em></li><li><span>LED porch-light bezel</span><em class="pr">Printed</em></li><li><span>Condensate drain spout</span><em class="pr">Printed</em></li><li><span>Solar panels, 2</span><em class="bt">Bought</em></li><li><span>Fan, 120 mm class</span><em class="bt">Bought</em></li><li><span>LED puck</span><em class="bt">Bought</em></li><li><span>Compact pet AC</span><em class="bt">Bought</em></li></ul>
-  </div>
- </div>
- <ul class="doors">
-  <li><h3>Spare parts to measure</h3><p>Tell us what it fits and how big it must be. We read it back to you, then quote it.</p><a class="btn" href="https://app.dextroverse.io/try">Describe a spare part <span aria-hidden="true">&rarr;</span></a></li>
-  <li><h3>Engineered products</h3><p>Describe the product. We research the parts, design around them and quote the whole build.</p><a class="btn ghost" href="https://app.dextroverse.io/product">Describe a product <span aria-hidden="true">&rarr;</span></a></li>
- </ul>
- <p class="fine">Engineering projects need an account. Sign in with an email code or Google.</p>
- </div>
-</section>
 
 <section class="sec" id="certificate" aria-labelledby="cert-h">
  <div class="lat" data-still><img src="/media/lat/gyroid-s1.webp" alt="" width="1280" height="720" loading="lazy"></div><div class="scrim"></div>
