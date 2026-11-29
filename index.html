@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://dextroverse.io/media/journey/crossing/still/1-1440.jpg">
 <link rel="preload" href="/fonts/jura-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jura-medium.woff2" as="font" type="font/woff2" crossorigin>
-<script>addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")t.classList.add("nf")},true)</script>
+<script>addEventListener("error",function(e){var t=e.target;if(t&&(t.tagName==="IMG"||t.tagName==="image"))t.classList.add("nf")},true)</script>
 <link rel="stylesheet" href="/c.css">
 <link rel="stylesheet" href="/crossing.css">
 <script type="application/ld+json">
@@ -208,7 +208,7 @@
 .dx-ctl{margin-top:2px;text-align:left}
 /* snug: the whole diagram plus Pause fits one viewport; floor 720px keeps text >=13.8px */
 .dx:not(.dx-phone) .dx-stage,.dx:not(.dx-phone) .dx-ctl{width:max(min(100%,calc((100vh - 80px)*var(--arn,1.576))),min(100%,720px));margin-left:auto;margin-right:auto}
-.dx-ctl button{font:500 14px Jura,system-ui,sans-serif;color:var(--dx-dim);background:transparent;border:1px solid var(--dx-line);border-radius:8px;padding:8px 14px;min-height:36px;cursor:pointer}
+.dx-ctl button{font:500 14px Jura,system-ui,sans-serif;color:var(--dx-dim);background:transparent;border:1px solid var(--dx-line);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
 .dx-ctl button:hover{color:var(--dx-mist);border-color:var(--dx-violet)}
 .dx-ctl button:focus-visible{outline:2px solid var(--dx-lumen);outline-offset:2px}
 .dx.dx-static .dx-ctl{display:none}
