@@ -29,16 +29,12 @@ html:not(.film) .hd.lt{background:var(--fog);border-color:rgb(11 10 27/.08)}   /
 .trip h1,.trip h2{font:300 clamp(34px,4.6cqw,72px)/1.1 Jura,sans-serif;letter-spacing:.01em;margin:0;text-wrap:balance}
 .cpart .hero h2{font-size:clamp(34px,4.6vw,72px);line-height:1.05}
 .t p{font:500 20px/1.5 Jura,sans-serif;margin:13px 0 0;text-wrap:balance;color:var(--ink);max-width:34em}
-/* screen 1: what we do, then the two ways on: get a price, or let the story play */
+/* screen 1: what we do, then one way on: let the story play. Story first: Get a price waits until the film and the form have passed. */
 .t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-/* Over the mist Get a price is frosted glass with ink words, not a black box: it sits in the picture. The heavier edge and
-   words keep it the first of the two buttons. Ink on this glass is 14:1 or better. */
-.t .btn:not(.ghost){background:rgb(255 255 255/.74);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
-.t .btn:not(.ghost):hover{background:rgb(255 255 255/.94);filter:none}
 .t .btn.ghost{background:rgb(255 255 255/.55);color:var(--ink);border:1px solid var(--ink)}
 .t .btn.ghost:hover{background:rgb(255 255 255/.8);color:var(--ink);border-color:var(--ink)}
 .t [data-play]::before{content:"\25B8"}
-html:not(.film) .t [data-play]{display:none}   /* stills (reduced motion, no WebGL): nothing to play */
+html:not(.film) .t .row{display:none}   /* stills (reduced motion, no WebGL): nothing to play */
 .cap{position:absolute;z-index:2;right:1.5vw;bottom:1vw;font:500 12px/1 Jura,sans-serif;color:var(--ink-85);padding:4px 7px;border-radius:4px;background:rgb(255 255 255/.62)}
 @media (max-aspect-ratio:4/5){
   .scr{aspect-ratio:390/844}
@@ -68,7 +64,7 @@ html:not(.film) .trip>.cap{bottom:calc(30svh + 12px)}   /* stills: the caption s
 /* stills: each picture's lower edge fades into the fog, so two stacked pictures meet without a hard line */
 html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:12%;background:linear-gradient(rgb(230 234 238/0),var(--fog));pointer-events:none}
 /* Get a price stays on screen: in the header on desktop, at the bottom of the screen on phone. It is away during the film
-   (screen 1 has its own button) and while the form itself is in view; it comes in once the form has scrolled away
+   (story first) and while the form itself is in view; it comes in once the form has scrolled away
    (html.cta-on, js/crossing.js). */
 .getp{display:none}
 @media(min-width:861px){
@@ -87,7 +83,7 @@ html:not(.film) .scr:not(:last-of-type)::after{content:"";position:absolute;z-in
   .dock .getp::before{opacity:1}
   .getp span{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:500;font-size:17px;background:rgb(255 255 255/.86);color:var(--ink);transition:background-color .3s,color .3s,box-shadow .3s}
   .cta-on .getp{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
-  .getp span{box-shadow:inset 0 0 0 1.5px var(--ink)}   /* over the film: glass, as on screen 1 */
+  .getp span{box-shadow:inset 0 0 0 1.5px var(--ink)}   /* over the film: glass with ink words */
   .dusk .getp span{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px transparent}
   .quiet.dock .getp span{background:var(--bg);color:var(--text);box-shadow:inset 0 0 0 1px var(--dim)}
   .getp:focus-visible{outline:none}

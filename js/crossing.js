@@ -4,7 +4,7 @@
    Without WebGL, with reduced motion, or when the frames fail, the stacked still pictures in the HTML are the page. */
 // Header and the "Get a price" button, with reduced motion too: one header (light over the film, dark from the seam on), and
 // the button stays on screen (header on desktop, bottom of the screen on phone) from the moment the form has scrolled away. The film
-// plays without it (screen 1 has its own button), so nothing sits on the pictures; it comes in with the part of the page about ordering.
+// plays without it (story first: mbk), so nothing sits on the pictures; it comes in with the part of the page about ordering.
 (() => {
   const root = document.documentElement, hd = document.querySelector('.top.hd'), seam = document.querySelector('.seam'); if (!hd || !seam) return;
   const pf = document.getElementById('pf');
